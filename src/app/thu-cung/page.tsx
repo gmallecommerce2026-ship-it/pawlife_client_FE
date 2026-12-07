@@ -1,9 +1,9 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { Search, SlidersHorizontal, X, MapPin, ChevronLeft } from 'lucide-react';
+import { Search, SlidersHorizontal, X, MapPin, ChevronLeft, Venus, Mars } from 'lucide-react';
 import axiosClient from '@/lib/api/axiosClient';
 
 type Filters = { province: string; petType: string; gender: string; sterilized: string; age: string; size: string };
@@ -17,6 +17,12 @@ const ageLabel = (dob?: string | null) => {
   const y = Math.floor(m / 12);
   return y > 0 ? `${y} tuổi` : m >= 1 ? `${Math.floor(m)} tháng` : 'Sơ sinh';
 };
+function GenderIcon({ gender }: { gender?: string | null }) {
+  const g = String(gender || '').toLowerCase();
+  if (g.startsWith('f')) return <span title="Cái" className="inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-pink-100 text-pink-500"><Venus size={13} strokeWidth={3.25} /></span>;
+  if (g.startsWith('m')) return <span title="Đực" className="inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-500"><Mars size={13} strokeWidth={3.25} /></span>;
+  return null;
+}
 const norm = (s: string) => s.toLowerCase().replace(/^(tỉnh|thành phố)\s+/i, '').trim();
 
 function FilterModal({ initial, onApply, onClose }: { initial: Filters; onApply: (f: Filters) => void; onClose: () => void }) {
@@ -82,12 +88,26 @@ export default function PetListPage() {
   const [filters, setFilters] = useState<Filters>(EMPTY);
   const [showFilter, setShowFilter] = useState(false);
   const [visible, setVisible] = useState(PAGE);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setError(null);
+    setPets(null);
     axiosClient.get('/public/pets', { params: { limit: 500 } })
-      .then((r) => setPets(r.data?.data ?? []))
-      .catch(() => setPets([]));
+      .then((r) => {
+        const d = r.data;
+        const arr = Array.isArray(d) ? d : Array.isArray(d?.data) ? d.data : Array.isArray(d?.items) ? d.items : null;
+        if (!arr) throw new Error('Phản hồi API không đúng định dạng');
+        setPets(arr);
+      })
+      .catch((e) => {
+        console.error('[thu-cung] Không tải được /public/pets:', e?.response?.status, e?.message, e?.config?.baseURL);
+        setError(e?.response ? `Máy chủ trả lỗi ${e.response.status}` : 'Không kết nối được máy chủ');
+        setPets([]);
+      });
   }, []);
+
+  useEffect(() => { load(); }, [load]);
 
   useEffect(() => { const t = setTimeout(() => setDq(q), 300); return () => clearTimeout(t); }, [q]);
   useEffect(() => { setVisible(PAGE); }, [dq, filters]);
@@ -131,18 +151,22 @@ export default function PetListPage() {
           </div>
         </div>
         <h1 className="mt-4 text-2xl font-bold text-[#111827]">Những bé đang chờ mái ấm</h1>
-        {pets && <p className="text-sm text-[#8E8E93]">{list.length} bé phù hợp</p>}
+        {pets && !error && <p className="text-sm text-[#8E8E93]">{list.length} bé phù hợp</p>}
       </div>
 
       {pets === null ? (
         <div className="grid grid-cols-2 gap-4 pt-4 md:grid-cols-3 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="aspect-square animate-pulse rounded-3xl bg-gray-100" />)}</div>
+      ) : error ? (
+        <div className="py-20 text-center">
+          <p className="text-gray-500">Không tải được danh sách thú cưng ({error}).</p>
+          <button type="button" onClick={load} className="mt-4 rounded-full border border-[#E89B5A] px-8 py-3 text-sm font-bold text-[#E89B5A] transition hover:bg-[#FFF8F3]">Thử lại</button>
+        </div>
       ) : list.length === 0 ? (
         <p className="py-20 text-center text-gray-400">Không tìm thấy bé nào phù hợp</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-x-4 gap-y-6 pt-4 md:grid-cols-3 lg:grid-cols-4">
             {list.slice(0, visible).map((p) => {
-              const g = String(p.gender || '').toLowerCase();
               return (
                 <Link key={p.id} href={`/thu-cung/${p.id}`} className="group block">
                   <div className="relative aspect-square overflow-hidden rounded-3xl bg-gray-100">
@@ -155,9 +179,10 @@ export default function PetListPage() {
                   </div>
                   <div className="pt-3">
                     <p className="truncate text-base font-semibold text-black">{p.name}</p>
-                    <p className="mt-0.5 truncate text-xs text-[#8E8E93]">
-                      <span className={g.startsWith('f') ? 'text-pink-400' : 'text-blue-400'}>{g.startsWith('f') ? '♀' : g.startsWith('m') ? '♂' : ''}</span> {ageLabel(p.dob)} · {p.breed || 'Chưa rõ giống'}
-                    </p>
+                    <div className="mt-1 flex items-center gap-1.5 text-xs text-[#8E8E93]">
+                      <GenderIcon gender={p.gender} />
+                      <span className="truncate">{ageLabel(p.dob)} · {p.breed || 'Chưa rõ giống'}</span>
+                    </div>
                   </div>
                 </Link>
               );
