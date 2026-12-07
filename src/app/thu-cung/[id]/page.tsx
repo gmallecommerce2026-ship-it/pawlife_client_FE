@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { PawPrint, Cake, QrCode, Syringe, Stethoscope, Smile, HeartHandshake, Check, X, Lock, Eye, ChevronLeft } from 'lucide-react';
+import { PawPrint, Cake, QrCode, Syringe, Stethoscope, Smile, HeartHandshake, Check, X, Lock, Eye, ChevronLeft, ChevronRight } from 'lucide-react';
 import axiosClient from '@/lib/api/axiosClient';
 import AdoptionFormModal from '@/components/adoption/AdoptionFormModal';
 import { localizeHistoryDescription, localizeHistoryTitle, formatAgeFromDob } from '@/utils/pawHistoryLocalize';
@@ -96,7 +96,11 @@ export default function PublicPetDetailPage({ params }: { params: Promise<{ id: 
                 <hr className="border-gray-200" />
                 <div className="p-5">
                   <p className="mb-3 text-xs font-bold text-gray-400">TRẠM CỨU HỘ</p>
-                  <div className="flex items-center gap-3">
+                  <Link
+                    href={`/tram-cuu-ho/${pet.shelter.slug || pet.shelter.id}`}
+                    aria-label={`Xem hồ sơ trạm ${pet.shelter.name}`}
+                    className="-m-2 flex items-center gap-3 rounded-2xl p-2 transition hover:bg-gray-50"
+                  >
                     <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-gray-200 bg-gray-100">
                       {pet.shelter.avatarUrl ? (
                         <img
@@ -116,7 +120,8 @@ export default function PublicPetDetailPage({ params }: { params: Promise<{ id: 
                         <p className="line-clamp-2 text-xs text-gray-500">{pet.shelter.address}</p>
                       )}
                     </div>
-                  </div>
+                    <ChevronRight size={18} className="shrink-0 text-gray-400" />
+                  </Link>
                 </div>
               </>
             )}

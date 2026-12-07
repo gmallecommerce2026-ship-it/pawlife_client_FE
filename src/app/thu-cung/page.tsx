@@ -19,8 +19,8 @@ const ageLabel = (dob?: string | null) => {
 };
 function GenderIcon({ gender }: { gender?: string | null }) {
   const g = String(gender || '').toLowerCase();
-  if (g.startsWith('f')) return <span title="Cái" className="inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-pink-100 text-pink-500"><Venus size={13} strokeWidth={3.25} /></span>;
-  if (g.startsWith('m')) return <span title="Đực" className="inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-500"><Mars size={13} strokeWidth={3.25} /></span>;
+  if (g.startsWith('f')) return <Venus aria-label="Cái" size={16} strokeWidth={3.25} className="shrink-0 text-pink-500" />;
+  if (g.startsWith('m')) return <Mars aria-label="Đực" size={16} strokeWidth={3.25} className="shrink-0 text-blue-500" />;
   return null;
 }
 const norm = (s: string) => s.toLowerCase().replace(/^(tỉnh|thành phố)\s+/i, '').trim();
