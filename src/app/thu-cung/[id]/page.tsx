@@ -8,6 +8,11 @@ import AdoptionFormModal from '@/components/adoption/AdoptionFormModal';
 import { localizeHistoryDescription, localizeHistoryTitle, formatAgeFromDob } from '@/utils/pawHistoryLocalize';
 
 const show = (v: any): string => (!v ? '' : typeof v === 'string' ? v : v.vi || v.en || '');
+// Chỉ hiển thị Quận/Huyện + Tỉnh/TP (2 phần cuối), ẩn số nhà, tên đường, phường/xã
+const districtCity = (addr?: string | null): string => {
+  const parts = String(addr || '').split(',').map((x) => x.trim()).filter(Boolean);
+  return parts.length > 2 ? parts.slice(-2).join(', ') : parts.join(', ');
+};
 const fmt = (d?: string | null) => (d ? new Date(d).toLocaleDateString('vi-VN') : '');
 const ageLabel = (dob?: string | null) => {
   if (!dob) return 'Chưa rõ';
@@ -117,7 +122,7 @@ export default function PublicPetDetailPage({ params }: { params: Promise<{ id: 
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-gray-900">{pet.shelter.name}</p>
                       {pet.shelter.address && (
-                        <p className="line-clamp-2 text-xs text-gray-500">{pet.shelter.address}</p>
+                        <p className="line-clamp-2 text-xs text-gray-500">{districtCity(pet.shelter.address)}</p>
                       )}
                     </div>
                     <ChevronRight size={18} className="shrink-0 text-gray-400" />
