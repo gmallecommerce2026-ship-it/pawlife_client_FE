@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { Rocket, BarChart3, Users, CreditCard, Truck, MapPin, Bell, MessageSquare, Mail, Gift, Settings, QrCode } from "lucide-react";
+import { Rocket, BarChart3, Users, CreditCard, Truck, MapPin, Bell, MessageSquare, Mail, Gift, Settings as SettingsIcon, QrCode } from "lucide-react";
 import Signup from "./signup";
 import Customers, { type Customer } from "./customers";
 import Overview from "./overview";
@@ -11,7 +11,7 @@ import Gifts from "./gifts";
 import Settings from "./settings";
 import { Card, DEMO, ICONS, REWARDS, SEED, StampCard, field, useStored } from "../shared";
 
-const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", Settings]] as const;
+const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", SettingsIcon]] as const;
 const ROWS: Record<string, string[]> = {
   "Đặt trước": ["Bật nhận đơn đặt trước", "Thực đơn", "Giờ nhận đơn"],
   "Định vị": ["Nhắc khách khi đến gần quán", "Địa chỉ quán", "Bán kính 100 m"],
