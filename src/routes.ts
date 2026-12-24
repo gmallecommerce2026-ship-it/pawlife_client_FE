@@ -1,7 +1,8 @@
 /**
  * Các route ai cũng truy cập được, không cần login
  */
-export const publicRoutes = ["/login", "/register", "/about"];
+export const publicRoutes = [
+  "/the-tich-diem","/login", "/register", "/about"];
 export const authRoutes = ["/login", "/register"];
 
 export const shelterRoutesPrefix = "/shelter"; // Đổi từ admin/staff sang shelter
