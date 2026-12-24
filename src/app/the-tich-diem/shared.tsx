@@ -5,7 +5,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 const cardFont = Plus_Jakarta_Sans({ subsets: ["latin", "vietnamese"] });
 import { QRCodeSVG } from "qrcode.react";
 
-export type Card = { shop: string; reward: string; total: number; color: string; logo?: string; strip?: string; icon?: keyof typeof ICONS; rewardIcon?: keyof typeof REWARDS; text?: string; label?: string; once?: boolean };
+export type Card = { shop: string; reward: string; total: number; color: string; logo?: string; strip?: string; icon?: keyof typeof ICONS; rewardIcon?: keyof typeof REWARDS; text?: string; label?: string; once?: boolean; logoSquare?: string };
 export const REWARDS = { gift: Gift, coffee: Coffee, award: Award };
 export const ICONS = { paw: PawPrint, coffee: Coffee, bone: Bone };
 export const SEED = [
@@ -61,7 +61,7 @@ export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp,
       <div style={{ height: u(google ? 544 : 500), overflow: "hidden", borderRadius: u(google ? 30 : 20), background: card.color, color: fg, boxShadow: "0 10px 30px -8px rgba(0,0,0,.2)" }}>
         {google ? (<>
           <div style={{ display: "flex", alignItems: "center", gap: u(13), height: u(78), padding: `0 ${u(20)}`, borderBottom: "1px solid rgba(127,127,127,.14)" }}>
-            <span style={{ display: "grid", placeItems: "center", flexShrink: 0, width: u(45), height: u(45), overflow: "hidden", borderRadius: "50%", background: "#fff", color: "#1C1C1E" }}>{card.logo ? <img src={card.logo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Icon style={{ width: u(26), height: u(26) }} />}</span>
+            <span style={{ display: "grid", placeItems: "center", flexShrink: 0, width: u(45), height: u(45), overflow: "hidden", borderRadius: "50%", background: "#fff", color: "#1C1C1E" }}>{card.logoSquare || card.logo ? <img src={card.logoSquare || card.logo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Icon style={{ width: u(26), height: u(26) }} />}</span>
             <span style={{ ...t(20, 28), fontWeight: 500 }}>{card.shop}</span>
           </div>
           <div style={{ height: u(340), padding: `${u(12)} ${u(20)} 0` }}>

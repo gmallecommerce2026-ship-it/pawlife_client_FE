@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 // Trang quán có khung riêng, không dùng thanh menu công khai
 export default function Nav() {
   const path = usePathname();
-  if (/\/(quan-ly|dang-ky)/.test(path)) return null;
+  if (/\/(quan-ly|dang-ky|thiet-lap)/.test(path)) return null;
   return (
       <nav className="bg-[#16324F] text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">

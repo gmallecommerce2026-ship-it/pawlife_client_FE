@@ -58,7 +58,7 @@ export default function Page() {
           <div className="flex gap-2">{["Apple Wallet", "Google Wallet"].map((w) => <button key={w} onClick={() => setWallet(w)} className={w === wallet ? main : pill}>{w}</button>)}</div>
           <div className="grid items-start gap-4 lg:grid-cols-2">
             <div className={box + " space-y-4"}>
-              <label className="block font-semibold">Logo<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setCard({ ...card, logo: r.result as string }); r.readAsDataURL(f); }} /></label>
+              <label className="block font-semibold">Logo<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setCard({ ...card, logo: r.result as string, logoSquare: undefined }); r.readAsDataURL(f); }} /></label>
               <label className="block font-semibold">Tên thẻ<input className={field} value={card.shop} onChange={(e) => setCard({ ...card, shop: e.target.value })} /></label>
               <label className="block font-semibold">Phần quà<input className={field} value={card.reward} onChange={(e) => setCard({ ...card, reward: e.target.value })} /></label>
               <label className="block font-semibold">Số tem: {card.total}<input type="range" min={3} max={12} className="w-full accent-[#16324F]" value={card.total} onChange={(e) => setCard({ ...card, total: +e.target.value })} /></label>
