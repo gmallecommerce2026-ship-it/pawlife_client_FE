@@ -14,9 +14,9 @@ const ROWS: Record<string, string[]> = {
   "Thẻ quà tặng": ["Mệnh giá 100.000đ", "Mệnh giá 200.000đ", "Mệnh giá 500.000đ"],
   "Cài đặt": ["Thông tin doanh nghiệp", "Liên kết cửa hàng", "Phần thưởng", "Tài khoản", "Nhân viên", "Máy quét", "Thanh toán"],
 };
-const box = "rounded-2xl border border-black/5 bg-white p-5 shadow-sm";
+const box = "rounded-[28px] bg-white p-6 shadow-[0_12px_40px_-20px_rgba(120,40,10,.25)]";
 const pill = "rounded-xl border border-black/10 bg-white px-4 py-2 text-sm font-semibold";
-const main = "rounded-xl bg-[#D9622B] px-4 py-2 text-sm font-bold text-white disabled:opacity-40";
+const main = "rounded-xl bg-[#E2482D] px-4 py-2 text-sm font-bold text-white disabled:opacity-40";
 const demo = () => toast("Bản demo: tính năng chưa kết nối");
 
 export default function Page() {
@@ -35,14 +35,14 @@ export default function Page() {
   const near = list.filter((c) => c.stamps < card.total && card.total - c.stamps <= 2).length;
   const marketing = ["Thông báo đẩy", "SMS marketing", "Email marketing"].includes(tab);
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-4 px-3 pb-10 md:flex-row">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-3 pb-10 pt-4 md:flex-row">
       <Toaster />
-      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#D9622B] to-[#E9854A] p-3 text-white md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:w-56 md:flex-col md:self-start md:overflow-y-auto">
-        {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold aria-[current=true]:bg-white aria-[current=true]:text-[#D9622B]"><Icon className="size-4" />{t}</button>)}
+      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#E2482D] to-[#F28C4B] p-3 shadow-xl text-white md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:w-56 md:flex-col md:self-start md:overflow-y-auto">
+        {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold hover:bg-white/15 aria-[current=true]:bg-white aria-[current=true]:text-[#E2482D] aria-[current=true]:shadow-lg"><Icon className="size-4" />{t}</button>)}
       </aside>
       <main className="min-w-0 flex-1 space-y-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <div><h1 className="text-2xl font-black">{tab.startsWith("signup") ? "Khách đăng ký" : tab}</h1><p className="text-sm opacity-70">{card.shop}</p></div>
+          <div><h1 className="text-4xl font-extrabold">{tab.startsWith("signup") ? "Khách đăng ký" : tab}</h1><p className="text-sm opacity-70">{card.shop}</p></div>
           <div className="flex gap-2"><button className={pill} onClick={() => go("Tổng quan")}>Hoạt động</button><button className={pill} onClick={() => go("signup-qr")}>Khách đăng ký</button><button className={main + " flex items-center gap-2"} onClick={() => go("Khách hàng")}><QrCode className="size-4" />Quét mã</button></div>
         </header>
 
@@ -60,7 +60,7 @@ export default function Page() {
           </ol>
         )}
 
-        {tab === "Tổng quan" && <Overview list={list} total={card.total} go={go} />}
+        {tab === "Tổng quan" && <Overview list={list} setList={setList} total={card.total} go={go} />}
 
         {tab === "Khách hàng" && <Customers list={list} setList={setList} total={card.total} />}
 
@@ -78,7 +78,7 @@ export default function Page() {
               <p className="text-sm opacity-60">Thay đổi được tự lưu trên trình duyệt này.</p>
               <button className={main} onClick={() => go("signup-qr")}>Tiếp: lấy mã QR đăng ký</button>
             </div>
-            <div className="flex flex-col items-center gap-2"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} /></div>
+            <div className="flex flex-col items-center gap-4 rounded-[32px] bg-gradient-to-br from-[#FBE3D8] to-[#F6C8AE] p-8 lg:sticky lg:top-4"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} /></div>
           </div>
         </>)}
 

@@ -28,29 +28,35 @@ const ink = (hex: string) => { const n = parseInt(hex.slice(1), 16); return (n >
 export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp }: { card?: Card; filled?: number; name?: string; onStamp?: () => void }) {
   const fg = ink(card.color), strip = card.strip ?? "#FBE9DC";
   const done = filled >= card.total;
+  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 12}deg) rotateX(${(0.5 - (e.clientY - r.top) / r.height) * 10}deg)`;
+  };
   return (
-    <div className="w-full max-w-[21rem] overflow-hidden rounded-[22px] shadow-[0_30px_60px_-20px_rgba(42,35,32,.45)] ring-1 ring-black/10" style={{ background: card.color, color: fg }}>
+    <div onPointerMove={tilt} onPointerLeave={(e) => { e.currentTarget.style.transform = ""; }} className="relative w-full max-w-[21rem] overflow-hidden rounded-[26px] shadow-[0_40px_70px_-25px_rgba(60,15,5,.55)] ring-1 ring-white/25 transition-transform duration-200" style={{ background: card.color, color: fg }}>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,.22),transparent_40%,transparent_70%,rgba(0,0,0,.14))]" />
       <div className="flex items-center justify-between gap-3 px-5 py-4">
-        <span className="flex min-w-0 items-center gap-2.5 text-lg font-black">
-          {card.logo ? <img src={card.logo} alt="" className="size-9 rounded-full bg-white object-cover" /> : <PawPrint className="size-7 shrink-0" />}
+        <span className="num flex min-w-0 items-center gap-2.5 text-xl font-extrabold">
+          {card.logo ? <img src={card.logo} alt="" className="size-10 rounded-full bg-white object-cover" /> : <PawPrint className="size-8 shrink-0" />}
           <span className="truncate">{card.shop}</span>
         </span>
-        <span className="shrink-0 text-right text-sm font-bold"><span className="block text-[11px] font-normal opacity-75">Thành viên</span>{name}</span>
+        <span className="shrink-0 text-right text-sm font-semibold"><span className="block text-[11px] font-normal opacity-75">Thành viên</span>{name}</span>
       </div>
-      <button type="button" onClick={onStamp} disabled={!onStamp} aria-label={`Đã có ${filled}/${card.total} tem`} className="grid w-full gap-2.5 px-4 py-5" style={{ background: strip, color: ink(strip), gridTemplateColumns: `repeat(${Math.ceil(card.total / 2)}, minmax(0, 1fr))` }}>
+      <button type="button" onClick={onStamp} disabled={!onStamp} aria-label={`Đã có ${filled}/${card.total} tem`} className="relative grid w-full gap-2.5 px-4 py-6" style={{ background: strip, color: ink(strip), gridTemplateColumns: `repeat(${Math.ceil(card.total / 2)}, minmax(0, 1fr))` }}>
         {Array.from({ length: card.total }, (_, i) => {
           const Icon = i === card.total - 1 ? Gift : ICONS[card.icon ?? "paw"];
           const on = i < filled;
           return (
-            <span key={i} className="grid aspect-square place-items-center rounded-full bg-white shadow-sm transition-transform duration-300 motion-reduce:transition-none" style={{ transform: on ? `rotate(${((i * 37) % 25) - 12}deg)` : "scale(.92)" }}>
-              <span className="grid size-[82%] place-items-center rounded-full" style={on ? { background: card.color, color: fg } : { color: "#2A232040", border: "1.5px dashed #2A232030" }}><Icon className="size-1/2" /></span>
+            <span key={i} className="grid aspect-square place-items-center rounded-full bg-white shadow-[inset_0_2px_5px_rgba(60,15,5,.18)]">
+              <span key={String(on)} className={`grid size-[84%] place-items-center rounded-full ${on ? "slam shadow-md" : ""}`} style={on ? { background: card.color, color: fg, rotate: `${((i * 37) % 25) - 12}deg` } : { color: "#2B171250", border: "1.5px dashed #2B171235" }}><Icon className="size-[55%]" /></span>
             </span>
           );
         })}
       </button>
       <div className="flex items-end justify-between gap-4 px-5 pt-4 text-sm">
         <p><span className="block text-[11px] opacity-75">{done ? "Sẵn sàng đổi" : "Phần thưởng"}</span><b>{card.reward}</b></p>
-        <p className="text-right"><span className="block text-[11px] opacity-75">Tem</span><b className="text-xl tabular-nums">{Math.min(filled, card.total)}/{card.total}</b></p>
+        <p className="text-right"><span className="block text-[11px] opacity-75">Tem</span><b className="num text-3xl tabular-nums">{Math.min(filled, card.total)}/{card.total}</b></p>
       </div>
       <div className="mx-auto my-5 w-fit rounded-2xl bg-white p-3"><QRCodeSVG value="PAWPASS-DEMO-0042" size={104} /></div>
     </div>
