@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { PawPrint } from "lucide-react";
 import Stage from "./stage";
+import Scene3D from "./scene3d";
 
 export default function Page() {
   return (
@@ -9,7 +9,7 @@ export default function Page() {
       <section className="relative isolate mb-16 overflow-hidden border-b border-[#ECE9E6] bg-[#FBF8F2] py-12">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_28%,rgba(234,144,134,.34),transparent_36%),radial-gradient(circle_at_60%_90%,rgba(242,183,5,.22),transparent_34%),radial-gradient(circle_at_8%_8%,rgba(47,99,148,.18),transparent_40%)]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(22,50,79,.16)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-        {[["6%", "72%", -24], ["13%", "84%", 8], ["21%", "76%", -14], ["29%", "88%", 18], ["46%", "8%", 30]].map(([left, top, r]) => <PawPrint key={String(left)} aria-hidden className="absolute -z-10 size-9 text-[#16324F]/10" style={{ left: String(left), top: String(top), rotate: `${r}deg` }} />)}
+        <Scene3D />
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 lg:grid-cols-2">
           <div>
             <h1 className="text-5xl leading-[1.1] md:text-7xl">Boss nào cũng có thẻ <span className="bg-gradient-to-b from-[#D9A106] to-[#9A6B00] bg-clip-text text-transparent">tích điểm vàng</span></h1>
