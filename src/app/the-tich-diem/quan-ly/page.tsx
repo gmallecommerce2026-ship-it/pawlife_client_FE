@@ -6,14 +6,14 @@ import Signup from "./signup";
 import Customers, { type Customer } from "./customers";
 import Overview from "./overview";
 import Start from "./start";
+import Gifts from "./gifts";
+import Settings from "./settings";
 import { Card, DEMO, ICONS, REWARDS, SEED, StampCard, field, useStored } from "../shared";
 
 const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["SMS marketing", MessageSquare], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", Settings]] as const;
 const ROWS: Record<string, string[]> = {
   "Đặt trước": ["Bật nhận đơn đặt trước", "Thực đơn", "Giờ nhận đơn"],
   "Định vị": ["Nhắc khách khi đến gần quán", "Địa chỉ quán", "Bán kính 100 m"],
-  "Thẻ quà tặng": ["Mệnh giá 100.000đ", "Mệnh giá 200.000đ", "Mệnh giá 500.000đ"],
-  "Cài đặt": ["Thông tin doanh nghiệp", "Liên kết cửa hàng", "Phần thưởng", "Tài khoản", "Nhân viên", "Máy quét", "Thanh toán"],
 };
 const box = "rounded-2xl bg-white p-6 shadow-[0_12px_40px_-20px_rgba(120,40,10,.25)]";
 const pill = "rounded-xl border border-[#ECE9E6] bg-white px-4 py-2 text-sm font-semibold";
@@ -81,6 +81,9 @@ export default function Page() {
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[["Đồng ý nhận tin", list.length], ["Khách mới", 2], ["Sắp được quà", near], ["Lâu chưa quay lại", 0]].map(([l, v]) => <div key={l} className={box}><b className="text-3xl">{v}</b><p className="text-sm">{l}</p></div>)}</div>
           <div className={box + " space-y-3"}><label className="block font-semibold">Nội dung<textarea rows={3} maxLength={160} className={field} value={msg} onChange={(e) => setMsg(e.target.value)} /></label><button className={main} disabled={!msg.trim()} onClick={() => { toast.success("Đã gửi (demo)"); setMsg(""); }}>Gửi</button></div>
         </>)}
+
+        {tab === "Thẻ quà tặng" && <Gifts shop={card.shop} />}
+        {tab === "Cài đặt" && <Settings card={card} setCard={setCard} />}
 
         {ROWS[tab] && <div className={box}>{ROWS[tab].map((r) => <button key={r} onClick={demo} className="flex w-full justify-between border-b py-4 text-left font-semibold last:border-0">{r}<span aria-hidden>›</span></button>)}</div>}
       </main>
