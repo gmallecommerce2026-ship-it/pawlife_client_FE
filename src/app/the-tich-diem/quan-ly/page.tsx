@@ -16,7 +16,7 @@ const ROWS: Record<string, string[]> = {
 };
 const box = "rounded-[28px] bg-white p-6 shadow-[0_12px_40px_-20px_rgba(120,40,10,.25)]";
 const pill = "rounded-xl border border-black/10 bg-white px-4 py-2 text-sm font-semibold";
-const main = "rounded-xl bg-[#E2482D] px-4 py-2 text-sm font-bold text-white disabled:opacity-40";
+const main = "rounded-xl bg-[#16324F] px-4 py-2 text-sm font-bold text-white disabled:opacity-40";
 const demo = () => toast("Bản demo: tính năng chưa kết nối");
 
 export default function Page() {
@@ -37,8 +37,8 @@ export default function Page() {
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6 px-3 pb-10 pt-4 md:flex-row">
       <Toaster />
-      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#E2482D] to-[#F28C4B] p-3 shadow-xl text-white md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:w-56 md:flex-col md:self-start md:overflow-y-auto">
-        {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold hover:bg-white/15 aria-[current=true]:bg-white aria-[current=true]:text-[#E2482D] aria-[current=true]:shadow-lg"><Icon className="size-4" />{t}</button>)}
+      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#16324F] to-[#24507A] p-3 shadow-xl text-white md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:w-56 md:flex-col md:self-start md:overflow-y-auto">
+        {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold hover:bg-white/15 aria-[current=true]:bg-white aria-[current=true]:text-[#16324F] aria-[current=true]:shadow-lg"><Icon className="size-4" />{t}</button>)}
       </aside>
       <main className="min-w-0 flex-1 space-y-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
@@ -52,7 +52,7 @@ export default function Page() {
           <ol className="space-y-3">
             {([["Thiết kế thẻ tích điểm", "Logo, màu, biểu tượng tem và phần quà.", "Thiết kế thẻ"], ["Đặt mã QR đăng ký tại quầy", "Tải mã hoặc biển in sẵn.", "signup-qr"], ["Thử đóng tem cho khách", "Tìm khách và thêm tem.", "Khách hàng"]] as const).map(([t, d, to], i) => (
               <li key={t} className={box + " flex flex-wrap items-center gap-4"}>
-                <span className="grid size-9 place-items-center rounded-full bg-[#FBE9DC] font-black text-[#D9622B]">{i + 1}</span>
+                <span className="grid size-9 place-items-center rounded-full bg-[#F3F6F2] font-black text-[#16324F]">{i + 1}</span>
                 <div className="min-w-40 flex-1"><b>{t}</b><p className="text-sm opacity-70">{d}</p></div>
                 <button className={main} onClick={() => go(to)}>Mở</button>
               </li>
@@ -71,14 +71,14 @@ export default function Page() {
               <label className="block font-semibold">Logo<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setCard({ ...card, logo: r.result as string }); r.readAsDataURL(f); }} /></label>
               <label className="block font-semibold">Tên thẻ<input className={field} value={card.shop} onChange={(e) => setCard({ ...card, shop: e.target.value })} /></label>
               <label className="block font-semibold">Phần quà<input className={field} value={card.reward} onChange={(e) => setCard({ ...card, reward: e.target.value })} /></label>
-              <label className="block font-semibold">Số tem: {card.total}<input type="range" min={3} max={12} className="w-full accent-[#D9622B]" value={card.total} onChange={(e) => setCard({ ...card, total: +e.target.value })} /></label>
-              <div className="flex flex-wrap gap-2">{([["Cam đất", "#D9622B", "#FBE9DC"], ["Rêu", "#1F5C4A", "#DCEBE3"], ["Than", "#2A2320", "#EFE7DF"], ["Mận", "#8C2F55", "#F6DFE8"], ["Kem", "#EFE9D8", "#EA9086"]] as const).map(([n, color, strip]) => <button key={n} aria-pressed={card.color === color} onClick={() => setCard({ ...card, color, strip })} className={pill + " flex items-center gap-2 aria-pressed:border-[#D9622B] aria-pressed:ring-2 aria-pressed:ring-[#D9622B]"}><span className="size-4 rounded-full" style={{ background: color }} />{n}</button>)}</div>
-              <div className="flex gap-6 font-semibold">{([["Màu thẻ", "color", card.color], ["Màu dải tem", "strip", card.strip ?? "#FBE9DC"]] as const).map(([l, k, v]) => <label key={k} className="flex items-center gap-2">{l}<input type="color" value={v} onChange={(e) => setCard({ ...card, [k]: e.target.value })} /></label>)}</div>
-              <div className="flex items-center gap-2 font-semibold">Biểu tượng tem{(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((k) => { const Icon = ICONS[k]; return <button key={k} aria-label={k} aria-pressed={(card.icon ?? "paw") === k} onClick={() => setCard({ ...card, icon: k })} className={pill + " aria-pressed:border-[#D9622B] aria-pressed:text-[#D9622B]"}><Icon className="size-4" /></button>; })}</div>
+              <label className="block font-semibold">Số tem: {card.total}<input type="range" min={3} max={12} className="w-full accent-[#16324F]" value={card.total} onChange={(e) => setCard({ ...card, total: +e.target.value })} /></label>
+              <div className="flex flex-wrap gap-2">{([["Cam đất", "#16324F", "#F3F6F2"], ["Rêu", "#1F5C4A", "#DCEBE3"], ["Than", "#2A2320", "#EFE7DF"], ["Mận", "#8C2F55", "#F6DFE8"], ["Kem", "#EFE9D8", "#EA9086"]] as const).map(([n, color, strip]) => <button key={n} aria-pressed={card.color === color} onClick={() => setCard({ ...card, color, strip })} className={pill + " flex items-center gap-2 aria-pressed:border-[#16324F] aria-pressed:ring-2 aria-pressed:ring-[#16324F]"}><span className="size-4 rounded-full" style={{ background: color }} />{n}</button>)}</div>
+              <div className="flex gap-6 font-semibold">{([["Màu thẻ", "color", card.color], ["Màu dải tem", "strip", card.strip ?? "#F3F6F2"]] as const).map(([l, k, v]) => <label key={k} className="flex items-center gap-2">{l}<input type="color" value={v} onChange={(e) => setCard({ ...card, [k]: e.target.value })} /></label>)}</div>
+              <div className="flex items-center gap-2 font-semibold">Biểu tượng tem{(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((k) => { const Icon = ICONS[k]; return <button key={k} aria-label={k} aria-pressed={(card.icon ?? "paw") === k} onClick={() => setCard({ ...card, icon: k })} className={pill + " aria-pressed:border-[#16324F] aria-pressed:text-[#16324F]"}><Icon className="size-4" /></button>; })}</div>
               <p className="text-sm opacity-60">Thay đổi được tự lưu trên trình duyệt này.</p>
               <button className={main} onClick={() => go("signup-qr")}>Tiếp: lấy mã QR đăng ký</button>
             </div>
-            <div className="flex flex-col items-center gap-4 rounded-[32px] bg-gradient-to-br from-[#FBE3D8] to-[#F6C8AE] p-8 lg:sticky lg:top-4"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} /></div>
+            <div className="flex flex-col items-center gap-4 rounded-[32px] bg-gradient-to-br from-[#DDE8F0] to-[#F6C8AE] p-8 lg:sticky lg:top-4"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} /></div>
           </div>
         </>)}
 
