@@ -1,43 +1,43 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { StampCard, btn, field, useStored, Card, DEMO, SEED } from "../shared";
+import { StampCard, useStored, Card, DEMO, SEED } from "../shared";
+import { JoinCard, JOIN, type JoinPage, type JoinData } from "../join-card";
+
+type Member = { name: string; phone: string; stamps: number; email?: string; agree?: boolean; log?: string[] };
 
 export default function Page() {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [pet, setPet] = useState("");
-  const [done, setDone] = useState(false);
-  const [card] = useStored<Card>("pawpass-card-v3", DEMO);
-  const [list, setList] = useStored<{ name: string; phone: string; stamps: number; log?: string[] }[]>("pawpass-customers", SEED);
-  const found = list.find((c) => c.phone.replace(/ /g, "") === phone);
-  const join = () => {
-    if (!found) setList([...list, { name, phone, stamps: 1, log: [`${new Date().toLocaleString("vi-VN")}: Đăng ký, tặng 1 tem`] }]);
-    setDone(true);
-  };
+  const [saved] = useStored<Card>("pawpass-card-v3", DEMO);
+  const [stored] = useStored<JoinPage>("pawpass-join", JOIN);
+  const [list, setList] = useStored<Member[]>("pawpass-customers", SEED);
+  const [query, setQuery] = useState<{ cfg: Partial<JoinPage>; shop?: string }>({ cfg: {} });
+  const [me, setMe] = useState<Member & { pet: string }>();
   const [google, setGoogle] = useState(false);
-  const wallet = (g: boolean) => (setGoogle(g), toast("Bản demo: chưa kết nối ví điện thoại"));
+  // Liên kết mang theo màu và chữ, để điện thoại của khách hiện đúng trang
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search), c = q.get("c"), t = q.get("t"), g = q.get("g");
+    setQuery({ shop: q.get("s") ?? undefined, cfg: { ...(c && { color: c }), ...(t !== null && { title: t, noTitle: !t }), ...(g !== null && { tagline: g }) } });
+  }, []);
+  const cfg = { ...stored, ...query.cfg }, card = { ...saved, shop: query.shop ?? saved.shop };
+  const join = (d: JoinData) => {
+    const old = list.find((c) => c.phone.replace(/ /g, "") === d.phone);
+    const m = old ?? { name: d.name, email: d.email, phone: d.phone, agree: d.agree, stamps: 1, log: [`${new Date().toLocaleString("vi-VN")}: Đăng ký, tặng 1 tem`] };
+    if (!old) setList([...list, m]);
+    setMe({ ...m, pet: d.pet });
+  };
+  const wallet = (g: boolean) => { setGoogle(g); toast("Bản demo: chưa kết nối ví điện thoại"); };
   return (
-    <main className="mx-auto grid max-w-4xl items-start gap-10 px-5 py-10 md:grid-cols-2">
+    <main className="flex min-h-screen flex-col items-center justify-center px-4 py-10" style={{ background: cfg.color }}>
       <Toaster />
-      {done ? (
-        <div className="space-y-4">
-          <h1 className="text-4xl font-black">Thẻ của {name} đã sẵn sàng</h1>
-          <p>Thẻ đang có {found?.stamps ?? 1} tem{pet && ` cho bé ${pet}`}.</p>
-          <button onClick={() => wallet(false)} className="w-full rounded-full bg-black py-3 font-bold text-white">Thêm vào Apple Wallet</button>
-          <button onClick={() => wallet(true)} className="w-full rounded-full border-2 border-black py-3 font-bold">Thêm vào Google Wallet</button>
+      {me ? (
+        <div className="w-full max-w-[25rem] space-y-4 rounded-3xl bg-white p-5 text-center shadow-2xl">
+          <h1 className="text-2xl font-bold">Thẻ của {me.name} đã sẵn sàng</h1>
+          <p>Thẻ đang có {me.stamps} tem{me.pet && ` cho bé ${me.pet}`}.</p>
+          <div className="flex justify-center"><StampCard google={google} name={me.name} card={card} filled={me.stamps} /></div>
+          <button onClick={() => wallet(false)} className="w-full rounded-xl bg-black py-3 font-bold text-white">Thêm vào Apple Wallet</button>
+          <button onClick={() => wallet(true)} className="w-full rounded-xl border-2 border-black py-3 font-bold">Thêm vào Google Wallet</button>
         </div>
-      ) : (
-        <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); join(); }}>
-          <h1 className="text-4xl font-black">Nhận thẻ {card.shop}</h1>
-          <label className="block font-semibold">Tên của bạn<input required value={name} onChange={(e) => setName(e.target.value)} className={field} /></label>
-          <label className="block font-semibold">Số điện thoại<input required type="tel" pattern="0[0-9]{9}" title="10 số, bắt đầu bằng 0" value={phone} onChange={(e) => setPhone(e.target.value)} className={field} /></label>
-          <label className="block font-semibold">Tên thú cưng (không bắt buộc)<input value={pet} onChange={(e) => setPet(e.target.value)} className={field} /></label>
-          <label className="flex gap-2 text-sm"><input type="checkbox" />Tôi muốn nhận ưu đãi từ quán</label>
-          <button className={btn + " w-full"}>Tạo thẻ</button>
-        </form>
-      )}
-      <div className="flex justify-center"><StampCard google={google} name={name || "Tên của bạn"} card={card} filled={done ? (found?.stamps ?? 1) : 0} /></div>
+      ) : <JoinCard cfg={cfg} shop={card.shop} onSubmit={join} />}
     </main>
   );
 }

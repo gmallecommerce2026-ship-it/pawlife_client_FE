@@ -11,7 +11,7 @@ const css = `.st,.st *{transform-style:preserve-3d}
 @keyframes float{50%{translate:0 -14px}}
 @media(prefers-reduced-motion:reduce){.st *{animation:none!important;transition:none!important}}`;
 
-function Coin() {
+export function Coin() {
   return (
     <span className="relative block size-14" style={{ animation: "flip 3.5s linear infinite" }}>
       {[-4, -2, 0, 2, 4].map((z) => (
@@ -23,7 +23,7 @@ function Coin() {
   );
 }
 
-function GiftBox({ open }: { open: boolean }) {
+export function GiftBox({ open }: { open: boolean }) {
   const face = "absolute inset-0 border border-[#8F1F26]";
   const red = "linear-gradient(90deg,#D7373F 42%,#F2B705 42% 58%,#D7373F 58%)";
   return (

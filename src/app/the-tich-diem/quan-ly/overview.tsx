@@ -1,6 +1,7 @@
 "use client";
 import toast from "react-hot-toast";
 import { StampCard, type Card } from "../shared";
+import { Tiles, Towers } from "./dash3d";
 import type { Customer } from "./customers";
 
 const box = "rounded-2xl bg-white p-6 shadow-[0_12px_40px_-20px_rgba(120,40,10,.25)]";
@@ -16,9 +17,10 @@ export default function Overview({ list, setList, card, go }: { list: Customer[]
   };
   return (
     <>
-      <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">{stats.map(([l, v]) => <div key={l} className="rounded-2xl bg-white p-5"><dt className="text-sm opacity-70">{l}</dt><dd className="num text-4xl font-extrabold">{v}</dd></div>)}</dl>
+      <Tiles stats={stats} />
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="space-y-4">
+      <Towers list={list} total={total} add={add} />
       <section className="rounded-2xl bg-[#0E2236] p-4 text-white md:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-3xl font-extrabold text-[#F2B705]">Tiến độ tích tem</h2>
