@@ -5,6 +5,7 @@ import { Rocket, BarChart3, Users, CreditCard, Truck, MapPin, Bell, MessageSquar
 import Signup from "./signup";
 import Customers, { type Customer } from "./customers";
 import Overview from "./overview";
+import Start from "./start";
 import { Card, DEMO, ICONS, REWARDS, SEED, StampCard, field, useStored } from "../shared";
 
 const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["SMS marketing", MessageSquare], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", Settings]] as const;
@@ -14,9 +15,9 @@ const ROWS: Record<string, string[]> = {
   "Thẻ quà tặng": ["Mệnh giá 100.000đ", "Mệnh giá 200.000đ", "Mệnh giá 500.000đ"],
   "Cài đặt": ["Thông tin doanh nghiệp", "Liên kết cửa hàng", "Phần thưởng", "Tài khoản", "Nhân viên", "Máy quét", "Thanh toán"],
 };
-const box = "rounded-[28px] bg-white p-6 shadow-[0_12px_40px_-20px_rgba(120,40,10,.25)]";
-const pill = "rounded-xl border border-black/10 bg-white px-4 py-2 text-sm font-semibold";
-const main = "rounded-xl bg-[#16324F] px-4 py-2 text-sm font-bold text-white disabled:opacity-40";
+const box = "rounded-2xl bg-white p-6 shadow-[0_12px_40px_-20px_rgba(120,40,10,.25)]";
+const pill = "rounded-xl border border-[#ECE9E6] bg-white px-4 py-2 text-sm font-semibold";
+const main = "rounded-xl bg-[#16324F] px-4 py-2 text-sm font-medium text-white disabled:opacity-40";
 const demo = () => toast("Bản demo: tính năng chưa kết nối");
 
 export default function Page() {
@@ -38,32 +39,22 @@ export default function Page() {
     <div className="flex min-h-screen flex-col md:flex-row">
       <Toaster />
       <aside className="flex shrink-0 gap-1 overflow-x-auto bg-[#16324F] p-3 text-white md:sticky md:top-0 md:h-screen md:w-60 md:flex-col md:overflow-y-auto">
-        <a href="/the-tich-diem" className="num shrink-0 px-4 py-2 text-2xl font-extrabold md:mb-3">PawPass</a>
-        {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold hover:bg-white/15 aria-[current=true]:bg-white aria-[current=true]:text-[#16324F] aria-[current=true]:shadow-lg"><Icon className="size-4" />{t}</button>)}
+        <a href="/the-tich-diem" className="num shrink-0 px-4 py-2 text-2xl font-semibold md:mb-3">PawPass</a>
+        {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold hover:bg-white/15 aria-[current=true]:bg-white aria-[current=true]:text-[#16324F] aria-[current=true]:shadow-[0_1px_2px_rgba(16,24,40,.05),0_8px_24px_-16px_rgba(16,24,40,.18)]"><Icon className="size-4" />{t}</button>)}
       </aside>
       <main className="min-w-0 flex-1 space-y-4 px-4 pb-10 lg:px-8">
-        <header className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#16324F]/10 bg-[#F3F6F2] px-4 py-3 lg:-mx-8 lg:px-8">
-          <div><h1 className="text-2xl font-extrabold">{tab.startsWith("signup") ? "Khách đăng ký" : tab}</h1><p className="text-sm opacity-70">{card.shop}</p></div>
+        <header className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#16324F]/10 bg-white px-4 py-4 lg:-mx-8 lg:px-8">
+          <div><h1 className="text-2xl font-semibold">{tab.startsWith("signup") ? "Khách đăng ký" : tab}</h1><p className="text-sm opacity-70">{card.shop}</p></div>
           <div className="flex gap-2"><button className={pill} onClick={() => go("Tổng quan")}>Hoạt động</button><button className={pill} onClick={() => go("signup-qr")}>Khách đăng ký</button><button className={main + " flex items-center gap-2"} onClick={() => go("Khách hàng")}><QrCode className="size-4" />Quét mã</button></div>
         </header>
 
         {tab.startsWith("signup") && <Signup card={card} sub={tab} setSub={go} />}
 
-        {tab === "Bắt đầu" && (
-          <ol className="space-y-3">
-            {([["Thiết kế thẻ tích điểm", "Logo, màu, biểu tượng tem và phần quà.", "Thiết kế thẻ"], ["Đặt mã QR đăng ký tại quầy", "Tải mã hoặc biển in sẵn.", "signup-qr"], ["Thử đóng tem cho khách", "Tìm khách và thêm tem.", "Khách hàng"]] as const).map(([t, d, to], i) => (
-              <li key={t} className={box + " flex flex-wrap items-center gap-4"}>
-                <span className="grid size-9 place-items-center rounded-full bg-[#F3F6F2] font-black text-[#16324F]">{i + 1}</span>
-                <div className="min-w-40 flex-1"><b>{t}</b><p className="text-sm opacity-70">{d}</p></div>
-                <button className={main} onClick={() => go(to)}>Mở</button>
-              </li>
-            ))}
-          </ol>
-        )}
+        {tab === "Bắt đầu" && <Start card={card} go={go} />}
 
         {tab === "Tổng quan" && <Overview list={list} setList={setList} card={card} go={go} />}
 
-        {tab === "Khách hàng" && <Customers list={list} setList={setList} total={card.total} />}
+        {tab === "Khách hàng" && <Customers list={list} setList={setList} total={card.total} once={card.once} />}
 
         {tab === "Thiết kế thẻ" && (<>
           <div className="flex gap-2">{["Apple Wallet", "Google Wallet"].map((w) => <button key={w} onClick={() => setWallet(w)} className={w === wallet ? main : pill}>{w}</button>)}</div>
@@ -79,9 +70,10 @@ export default function Page() {
               <div className="flex items-center gap-2 font-semibold">Biểu tượng quà{(Object.keys(REWARDS) as (keyof typeof REWARDS)[]).map((k) => { const R = REWARDS[k]; return <button key={k} aria-label={k} aria-pressed={(card.rewardIcon ?? "gift") === k} onClick={() => setCard({ ...card, rewardIcon: k })} className={pill + " aria-pressed:ring-2 aria-pressed:ring-[#16324F]"}><R className="size-4" /></button>; })}</div>
               <div className="flex items-center gap-2 font-semibold">Biểu tượng tem{(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((k) => { const Icon = ICONS[k]; return <button key={k} aria-label={k} aria-pressed={(card.icon ?? "paw") === k} onClick={() => setCard({ ...card, icon: k })} className={pill + " aria-pressed:border-[#16324F] aria-pressed:text-[#16324F]"}><Icon className="size-4" /></button>; })}</div>
               <p className="text-sm opacity-60">Thay đổi được tự lưu trên trình duyệt này.</p>
+              <fieldset className="space-y-2"><legend className="font-semibold">Sau khi khách đổi quà</legend>{([["Làm thẻ mới, tích lại từ đầu", false], ["Thẻ hết hiệu lực, chỉ dùng một lần", true]] as const).map(([l, v]) => <label key={l} className="flex items-center gap-2"><input type="radio" name="once" checked={!!card.once === v} onChange={() => setCard({ ...card, once: v })} />{l}</label>)}</fieldset>
               <button className={main} onClick={() => go("signup-qr")}>Tiếp: lấy mã QR đăng ký</button>
             </div>
-            <div className="flex flex-col items-center gap-4 rounded-[32px] bg-gradient-to-br from-[#DDE8F0] to-[#F6C8AE] p-8 lg:sticky lg:top-4"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} google={wallet === "Google Wallet"} /></div>
+            <div className="flex flex-col items-center gap-4 rounded-2xl bg-gradient-to-br from-[#DDE8F0] to-[#F6C8AE] p-8 lg:sticky lg:top-4"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} google={wallet === "Google Wallet"} /></div>
           </div>
         </>)}
 

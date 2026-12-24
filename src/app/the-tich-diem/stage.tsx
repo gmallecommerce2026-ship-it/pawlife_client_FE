@@ -84,8 +84,8 @@ export default function Stage() {
       </div>
       <p className="text-sm opacity-70" aria-live="polite">{full ? "Đủ tem, hộp quà đã mở!" : "Kéo để xoay thẻ 360°"}</p>
       <div className="flex flex-wrap justify-center gap-3">
-        <button onClick={() => { setN(full ? 0 : n + 1); setHit(full ? 0 : hit + 1); }} className="rounded-2xl border-b-8 border-[#B97F00] bg-[#F2B705] px-8 py-4 font-extrabold text-[#16324F] active:translate-y-1 active:border-b-4">{full ? "Đổi quà, chơi lại" : "Thả xu tích tem"}</button>
-        <button onClick={() => setGoogle(!google)} className="rounded-2xl border border-white/30 px-5 py-4 font-bold">Xem {google ? "Apple" : "Google"} Wallet</button>
+        <button onClick={() => { setN(full ? 0 : n + 1); setHit(full ? 0 : hit + 1); }} className="rounded-xl bg-[#16324F] px-6 py-3 font-medium text-white shadow-sm">{full ? "Đổi quà, chơi lại" : "Thả xu tích tem"}</button>
+        <button onClick={() => setGoogle(!google)} className="rounded-xl border border-[#ECE9E6] bg-white px-5 py-3 font-medium shadow-sm">Xem {google ? "Apple" : "Google"} Wallet</button>
       </div>
     </div>
   );

@@ -8,8 +8,8 @@ import { field } from "../shared";
 const BASE = { head: "THẺ TÍCH ĐIỂM", reward: "Đăng ký để bắt đầu tích tem", small: "Không cần tải app", bg: "#E8E6D4", size: 56, style: "Dấu chân" };
 const POS = { logo: [300, 90], shop: [300, 175], head: [300, 245], qr: [300, 455], reward: [300, 680], small: [300, 720], badges: [300, 790] };
 type Key = keyof typeof POS;
-const box = "rounded-2xl border border-black/5 bg-white p-5 shadow-sm";
-const btn = "inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white px-4 py-2.5 text-sm font-bold aria-pressed:border-[#16324F] aria-pressed:ring-2 aria-pressed:ring-[#16324F]";
+const box = "rounded-2xl border border-[#ECE9E6] bg-white p-5 shadow-sm";
+const btn = "inline-flex items-center gap-2 rounded-xl border border-[#ECE9E6] bg-white px-4 py-2.5 text-sm font-medium aria-pressed:border-[#16324F] aria-pressed:ring-2 aria-pressed:ring-[#16324F]";
 
 export default function Sign({ card, url }: { card: Card; url: string }) {
   const [c, setC] = useState(BASE);
@@ -65,7 +65,7 @@ export default function Sign({ card, url }: { card: Card; url: string }) {
     <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <div className={box + " flex flex-col items-center gap-3 !bg-gradient-to-b from-[#DDE8F0] to-white"}>
         <div hidden><QRCodeCanvas ref={qr} value={url} size={600} /></div>
-        <canvas ref={cv} width={1200} height={1760} aria-label="Biển đăng ký" className="w-full max-w-md cursor-move touch-none rounded-2xl shadow-2xl"
+        <canvas ref={cv} width={1200} height={1760} aria-label="Biển đăng ký" className="w-full max-w-md cursor-move touch-none rounded-2xl shadow-[0_1px_2px_rgba(16,24,40,.05),0_8px_24px_-16px_rgba(16,24,40,.18)]"
           onPointerDown={(e) => { const [x, y] = at(e); const hit = [...boxes.current].reverse().find(([k, w, h]) => Math.abs(x - pos[k][0]) < w / 2 && Math.abs(y - pos[k][1]) < h / 2); if (hit) { drag.current = [hit[0], x - pos[hit[0]][0], y - pos[hit[0]][1]]; e.currentTarget.setPointerCapture(e.pointerId); } }}
           onPointerMove={(e) => { if (!drag.current) return; const [k, dx, dy] = drag.current, [x, y] = at(e); setPos((p) => ({ ...p, [k]: [Math.round(x - dx), Math.round(y - dy)] })); }}
           onPointerUp={() => { drag.current = null; }} />
@@ -78,7 +78,7 @@ export default function Sign({ card, url }: { card: Card; url: string }) {
         </div>
       </div>
       <div className={box + " space-y-4"}>
-        <div className="grid grid-cols-3 gap-1 rounded-xl bg-black/5 p-1 text-sm font-bold">{["Nội dung", "Thiết kế", "Chữ"].map((t) => <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)} className="rounded-lg py-2 aria-pressed:bg-white aria-pressed:shadow">{t}</button>)}</div>
+        <div className="grid grid-cols-3 gap-1 rounded-xl bg-black/5 p-1 text-sm font-medium">{["Nội dung", "Thiết kế", "Chữ"].map((t) => <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)} className="rounded-lg py-2 aria-pressed:bg-white aria-pressed:shadow">{t}</button>)}</div>
         {tab === "Nội dung" && (<>
           {([["Tiêu đề", "head"], ["Dòng phần thưởng", "reward"], ["Dòng nhỏ bên dưới", "small"]] as const).map(([l, k]) => <label key={k} className="block font-semibold">{l}<input maxLength={40} className={field} value={c[k]} onChange={(e) => set({ [k]: e.target.value })} /></label>)}
           <label className="block font-semibold">Logo trên biển<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (f) load(URL.createObjectURL(f)); }} /></label>

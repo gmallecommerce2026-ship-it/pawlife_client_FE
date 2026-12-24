@@ -8,9 +8,9 @@ import { JoinCard, JOIN, type JoinPage } from "../join-card";
 import Sign from "./sign";
 
 const TABS = [["signup-qr", "Mã QR", QrCode], ["signup-sign", "Biển tại quầy", Printer], ["signup-page", "Trang đăng ký", Globe]] as const;
-const box = "rounded-2xl border border-black/5 bg-white p-5 shadow-sm";
-const main = "inline-flex items-center justify-center gap-2 rounded-xl bg-[#16324F] px-4 py-2.5 text-sm font-bold text-white hover:brightness-110";
-const ghost = "inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white px-4 py-2.5 text-sm font-bold";
+const box = "rounded-2xl border border-[#ECE9E6] bg-white p-5 shadow-sm";
+const main = "inline-flex items-center justify-center gap-2 rounded-xl bg-[#16324F] px-4 py-2.5 text-sm font-medium text-white hover:brightness-110";
+const ghost = "inline-flex items-center justify-center gap-2 rounded-xl border border-[#ECE9E6] bg-white px-4 py-2.5 text-sm font-medium";
 const save = (href: string, name: string) => { const a = document.createElement("a"); a.href = href; a.download = name; a.click(); toast.success("Đã tải " + name); };
 
 export default function Signup({ card, sub, setSub }: { card: Card; sub: string; setSub: (s: string) => void }) {
@@ -27,11 +27,11 @@ export default function Signup({ card, sub, setSub }: { card: Card; sub: string;
   return (
     <div className="space-y-4">
       <div role="tablist" className="grid grid-cols-3 gap-1 rounded-2xl bg-black/5 p-1">
-        {TABS.map(([id, label, Icon]) => <button role="tab" key={id} aria-selected={sub === id} onClick={() => setSub(id)} className="flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-bold aria-selected:bg-[#16324F] aria-selected:text-white aria-selected:shadow"><Icon className="size-4" />{label}</button>)}
+        {TABS.map(([id, label, Icon]) => <button role="tab" key={id} aria-selected={sub === id} onClick={() => setSub(id)} className="flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-medium aria-selected:bg-[#16324F] aria-selected:text-white aria-selected:shadow"><Icon className="size-4" />{label}</button>)}
       </div>
       {sub === "signup-qr" && (
         <div className={box + " flex flex-col items-center gap-4"}>
-          <div className="rounded-3xl p-5" style={{ background: cfg.color }}><div className="rounded-2xl bg-white p-4"><QRCodeCanvas ref={qr} value={url} size={1024} style={{ width: 240, height: 240 }} /></div></div>
+          <div className="rounded-2xl p-5" style={{ background: cfg.color }}><div className="rounded-2xl bg-white p-4"><QRCodeCanvas ref={qr} value={url} size={1024} style={{ width: 240, height: 240 }} /></div></div>
           <p className="text-sm opacity-70">Khách quét mã này để mở trang đăng ký.</p>
           {links}
           <button className={ghost} onClick={() => save(qr.current!.toDataURL(), "ma-qr.png")}><Download className="size-4" />Tải mã QR</button>
@@ -41,7 +41,7 @@ export default function Signup({ card, sub, setSub }: { card: Card; sub: string;
       {sub === "signup-page" && (
         <div className="grid items-start gap-4 lg:grid-cols-2">
           <div className={box + " space-y-4"}>
-            <h2 className="text-2xl font-bold">Sửa trang đăng ký của khách</h2>
+            <h2 className="text-2xl font-medium">Sửa trang đăng ký của khách</h2>
             <label className="block font-semibold">Logo quán<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setCfg({ ...cfg, logo: r.result as string }); r.readAsDataURL(f); }} /></label>
             {cfg.logo && <button className={ghost} onClick={() => setCfg({ ...cfg, logo: undefined })}>Xoá logo</button>}
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!cfg.noTitle} onChange={(e) => setCfg({ ...cfg, noTitle: e.target.checked })} />Ẩn tiêu đề</label>
@@ -50,7 +50,7 @@ export default function Signup({ card, sub, setSub }: { card: Card; sub: string;
             <label className="flex items-center gap-3 font-semibold"><input type="color" value={cfg.color} onChange={(e) => setCfg({ ...cfg, color: e.target.value })} />Màu thương hiệu <code className="text-sm">{cfg.color.toUpperCase()}</code></label>
           </div>
           <div className="space-y-3">
-            <div className="flex justify-center rounded-3xl p-6" style={{ background: cfg.color }}><JoinCard cfg={cfg} shop={card.shop} /></div>
+            <div className="flex justify-center rounded-2xl p-6" style={{ background: cfg.color }}><JoinCard cfg={cfg} shop={card.shop} /></div>
             {links}
           </div>
         </div>

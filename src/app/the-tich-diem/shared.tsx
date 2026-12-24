@@ -5,7 +5,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 const cardFont = Plus_Jakarta_Sans({ subsets: ["latin", "vietnamese"] });
 import { QRCodeSVG } from "qrcode.react";
 
-export type Card = { shop: string; reward: string; total: number; color: string; logo?: string; strip?: string; icon?: keyof typeof ICONS; rewardIcon?: keyof typeof REWARDS; text?: string; label?: string };
+export type Card = { shop: string; reward: string; total: number; color: string; logo?: string; strip?: string; icon?: keyof typeof ICONS; rewardIcon?: keyof typeof REWARDS; text?: string; label?: string; once?: boolean };
 export const REWARDS = { gift: Gift, coffee: Coffee, award: Award };
 export const ICONS = { paw: PawPrint, coffee: Coffee, bone: Bone };
 export const SEED = [
@@ -15,7 +15,7 @@ export const SEED = [
   { name: "Gia Bảo", phone: "0901 000 004", stamps: 1 },
 ];
 export const DEMO: Card = { shop: "Mèo Mướp Coffee", reward: "1 ly nước miễn phí", total: 9, color: "#E8E6D4", strip: "#EA9086", label: "#B4544A" };
-export const btn = "rounded-full bg-[#F2B705] px-6 py-3 font-bold text-[#2A2320] hover:bg-[#ffb173] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2A2320] disabled:opacity-40";
+export const btn = "rounded-full bg-[#F2B705] px-6 py-3 font-medium text-[#2A2320] hover:bg-[#ffb173] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2A2320] disabled:opacity-40";
 export const field = "w-full rounded-xl border border-[#2A2320]/20 bg-white px-4 py-3 text-[#2A2320]";
 
 // Lưu trên trình duyệt để trang quản lý và trang đăng ký dùng chung (bản demo)
@@ -29,7 +29,7 @@ export function useStored<T>(key: string, init: T) {
 const ink = (hex: string) => { const n = parseInt(hex.slice(1), 16); return (n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 > 160 ? "#2A2320" : "#FFFFFF"; };
 
 // Mọi số đo là px lấy từ ảnh mẫu: Apple 375×500, Google 425×544. u() đổi sang cqw để giữ đúng tỉ lệ.
-export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp, google }: { google?: boolean; card?: Card; filled?: number; name?: string; onStamp?: () => void }) {
+export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp, google, voided }: { voided?: boolean; google?: boolean; card?: Card; filled?: number; name?: string; onStamp?: () => void }) {
   const W = google ? 425 : 375;
   const u = (px: number) => `${(px / W) * 100}cqw`;
   const t = (size: number, line: number): React.CSSProperties => ({ display: "block", fontSize: u(size), lineHeight: u(line), height: u(line), overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" });
@@ -50,12 +50,14 @@ export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp,
       ))}
     </button>
   );
-  const qr = (box: [number, number], size: number, radius: number) => (
+  const qr = (box: [number, number], size: number, radius: number) => voided ? (
+    <div style={{ display: "grid", placeItems: "center", margin: "0 auto", width: u(box[0]), height: u(box[1]), borderRadius: u(radius), background: "#fff", color: "#B3261E", fontWeight: 800, fontSize: u(18), textAlign: "center" }}>Thẻ đã<br />sử dụng</div>
+  ) : (
     <div style={{ display: "grid", placeItems: "center", margin: "0 auto", width: u(box[0]), height: u(box[1]), borderRadius: u(radius), background: "#fff" }}><QRCodeSVG value="PAWPASS-DEMO-0042" style={{ width: u(size), height: u(size) }} /></div>
   );
   const row: React.CSSProperties = { display: "flex", justifyContent: "space-between" };
   return (
-    <div className={cardFont.className} style={{ width: "100%", maxWidth: W, containerType: "inline-size", textAlign: "left" }}>
+    <div className={cardFont.className} style={{ width: "100%", maxWidth: W, containerType: "inline-size", textAlign: "left", filter: voided ? "grayscale(1)" : undefined, opacity: voided ? 0.75 : 1 }}>
       <div style={{ height: u(google ? 544 : 500), overflow: "hidden", borderRadius: u(google ? 30 : 20), background: card.color, color: fg, boxShadow: "0 10px 30px -8px rgba(0,0,0,.2)" }}>
         {google ? (<>
           <div style={{ display: "flex", alignItems: "center", gap: u(13), height: u(78), padding: `0 ${u(20)}`, borderBottom: "1px solid rgba(127,127,127,.14)" }}>

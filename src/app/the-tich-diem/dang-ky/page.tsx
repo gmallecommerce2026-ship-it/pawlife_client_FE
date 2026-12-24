@@ -4,7 +4,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { StampCard, useStored, Card, DEMO, SEED } from "../shared";
 import { JoinCard, JOIN, type JoinPage, type JoinData } from "../join-card";
 
-type Member = { name: string; phone: string; stamps: number; email?: string; agree?: boolean; log?: string[] };
+type Member = { name: string; phone: string; stamps: number; email?: string; agree?: boolean; log?: string[]; used?: boolean };
 
 export default function Page() {
   const [saved] = useStored<Card>("pawpass-card-v3", DEMO);
@@ -30,12 +30,14 @@ export default function Page() {
     <main className="flex min-h-screen flex-col items-center justify-center px-4 py-10" style={{ background: cfg.color }}>
       <Toaster />
       {me ? (
-        <div className="w-full max-w-[25rem] space-y-4 rounded-3xl bg-white p-5 text-center shadow-2xl">
-          <h1 className="text-2xl font-bold">Thẻ của {me.name} đã sẵn sàng</h1>
-          <p>Thẻ đang có {me.stamps} tem{me.pet && ` cho bé ${me.pet}`}.</p>
-          <div className="flex justify-center"><StampCard google={google} name={me.name} card={card} filled={me.stamps} /></div>
-          <button onClick={() => wallet(false)} className="w-full rounded-xl bg-black py-3 font-bold text-white">Thêm vào Apple Wallet</button>
-          <button onClick={() => wallet(true)} className="w-full rounded-xl border-2 border-black py-3 font-bold">Thêm vào Google Wallet</button>
+        <div className="w-full max-w-[25rem] space-y-4 rounded-2xl bg-white p-5 text-center shadow-[0_1px_2px_rgba(16,24,40,.05),0_8px_24px_-16px_rgba(16,24,40,.18)]">
+          <h1 className="text-2xl font-medium">Thẻ của {me.name} {me.used ? "đã hết hiệu lực" : "đã sẵn sàng"}</h1>
+          <p>{me.used ? "Thẻ đã đổi quà. Cảm ơn bạn đã ghé quán." : <>Thẻ đang có {me.stamps} tem{me.pet && ` cho bé ${me.pet}`}.</>}</p>
+          <div className="flex justify-center"><StampCard voided={me.used} google={google} name={me.name} card={card} filled={me.stamps} /></div>
+          {!me.used && (<>
+          <button onClick={() => wallet(false)} className="w-full rounded-xl bg-black py-3 font-medium text-white">Thêm vào Apple Wallet</button>
+          <button onClick={() => wallet(true)} className="w-full rounded-xl border-2 border-black py-3 font-medium">Thêm vào Google Wallet</button>
+          </>)}
         </div>
       ) : <JoinCard cfg={cfg} shop={card.shop} onSubmit={join} />}
     </main>
