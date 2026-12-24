@@ -26,21 +26,13 @@ export function useStored<T>(key: string, init: T) {
 
 const ink = (hex: string) => { const n = parseInt(hex.slice(1), 16); return (n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 > 160 ? "#2A2320" : "#FFFFFF"; };
 
-export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp }: { card?: Card; filled?: number; name?: string; onStamp?: () => void }) {
-  const fg = card.text ?? ink(card.color), label = card.label ?? fg;
+export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp, google }: { google?: boolean; card?: Card; filled?: number; name?: string; onStamp?: () => void }) {
+  const fg = (!google && card.text) || ink(card.color), label = card.label ?? fg;
   const strip = card.strip ?? "#EA9086";
   const Icon = ICONS[card.icon ?? "paw"], Reward = REWARDS[card.rewardIcon ?? "gift"];
   const top = Math.floor(card.total / 2), per = Math.ceil(card.total / 2);
   const Label = ({ children }: { children: React.ReactNode }) => <span className="block text-[11px] font-semibold uppercase leading-tight" style={{ color: label }}>{children}</span>;
-  return (
-    <div className="w-full max-w-[22rem] overflow-hidden rounded-2xl text-left shadow-[0_12px_32px_-8px_rgba(0,0,0,.25)]" style={{ background: card.color, color: fg, fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif" }}>
-      <div className="flex h-16 items-center justify-between gap-3 px-4">
-        <span className="flex min-w-0 items-center gap-2 font-semibold">
-          {card.logo && <img src={card.logo} alt="" className="h-10 max-w-32 object-contain" />}
-          <span className="truncate">{card.shop}</span>
-        </span>
-        <span className="shrink-0 text-right"><Label>Thành viên</Label>{name}</span>
-      </div>
+  const stripEl = (
       <button type="button" onClick={onStamp} disabled={!onStamp} aria-label={`Đã có ${filled}/${card.total} tem`} className="flex aspect-[375/144] w-full flex-col justify-center gap-[4%] px-3" style={{ background: strip }}>
         {[[0, top], [top, card.total]].map(([from, to]) => (
           <span key={from} className="flex w-full justify-center gap-[3.5%]">
@@ -55,11 +47,38 @@ export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp 
           </span>
         ))}
       </button>
+  );
+  return (
+    <div className="w-full max-w-[22rem] overflow-hidden rounded-2xl text-left shadow-[0_12px_32px_-8px_rgba(0,0,0,.25)]" style={{ background: card.color, color: fg, fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif" }}>
+      {google ? (<>
+      <div className="flex items-center gap-3 border-b border-current/10 px-5 py-5 text-lg font-medium">
+        <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-[#1C1C1E]">{card.logo ? <img src={card.logo} alt="" className="size-full object-cover" /> : <Icon className="size-6" />}</span>
+        <span className="truncate">{card.shop}</span>
+      </div>
+      <div className="px-5 pt-3">
+        <p>{card.reward}</p>
+        <p className="truncate text-3xl">{name}</p>
+        <p className="mt-2 text-sm opacity-70">Tem</p>
+        <p className="font-medium">{Math.min(filled, card.total)}/{card.total}</p>
+        <div className="mx-auto mt-4 w-fit rounded-2xl bg-white p-4"><QRCodeSVG value="PAWPASS-DEMO-0042" size={116} /></div>
+        <p className="my-3 text-center text-sm tracking-widest">PAWPASS42</p>
+      </div>
+      {stripEl}
+      </>) : (<>
+      <div className="flex h-16 items-center justify-between gap-3 px-4">
+        <span className="flex min-w-0 items-center gap-2 font-semibold">
+          {card.logo && <img src={card.logo} alt="" className="h-10 max-w-32 object-contain" />}
+          <span className="truncate">{card.shop}</span>
+        </span>
+        <span className="shrink-0 text-right"><Label>Thành viên</Label>{name}</span>
+      </div>
+      {stripEl}
       <div className="flex justify-between gap-4 px-4 pt-3 text-sm">
         <p><Label>Phần thưởng</Label>{card.reward}</p>
         <p className="shrink-0 text-right"><Label>Tem</Label>{Math.min(filled, card.total)} / {card.total}</p>
       </div>
       <div className="mx-auto mb-5 mt-20 w-fit rounded-xl bg-white p-3"><QRCodeSVG value="PAWPASS-DEMO-0042" size={116} /></div>
+      </>)}
     </div>
   );
 }
