@@ -3,31 +3,26 @@ import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { Rocket, BarChart3, Users, CreditCard, Truck, MapPin, Bell, MessageSquare, Mail, Gift, Settings, QrCode } from "lucide-react";
 import Signup from "./signup";
-import Customers from "./customers";
-import { Card, DEMO, StampCard, field } from "../shared";
+import Customers, { type Customer } from "./customers";
+import Overview from "./overview";
+import { Card, DEMO, ICONS, REWARDS, SEED, StampCard, field, useStored } from "../shared";
 
 const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["SMS marketing", MessageSquare], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", Settings]] as const;
-const SEED = [
-  { name: "Minh Anh", phone: "0901 000 001", stamps: 9 },
-  { name: "Quốc Huy", phone: "0901 000 002", stamps: 3 },
-  { name: "Thu Trang", phone: "0901 000 003", stamps: 10 },
-  { name: "Gia Bảo", phone: "0901 000 004", stamps: 1 },
-];
 const ROWS: Record<string, string[]> = {
   "Đặt trước": ["Bật nhận đơn đặt trước", "Thực đơn", "Giờ nhận đơn"],
   "Định vị": ["Nhắc khách khi đến gần quán", "Địa chỉ quán", "Bán kính 100 m"],
   "Thẻ quà tặng": ["Mệnh giá 100.000đ", "Mệnh giá 200.000đ", "Mệnh giá 500.000đ"],
   "Cài đặt": ["Thông tin doanh nghiệp", "Liên kết cửa hàng", "Phần thưởng", "Tài khoản", "Nhân viên", "Máy quét", "Thanh toán"],
 };
-const box = "rounded-2xl border border-black/5 bg-white p-5 shadow-sm";
+const box = "rounded-[28px] bg-white p-6 shadow-[0_12px_40px_-20px_rgba(120,40,10,.25)]";
 const pill = "rounded-xl border border-black/10 bg-white px-4 py-2 text-sm font-semibold";
-const main = "rounded-xl bg-[#D9622B] px-4 py-2 text-sm font-bold text-white disabled:opacity-40";
+const main = "rounded-xl bg-[#16324F] px-4 py-2 text-sm font-bold text-white disabled:opacity-40";
 const demo = () => toast("Bản demo: tính năng chưa kết nối");
 
 export default function Page() {
   const [tab, setTab] = useState<string>("Tổng quan");
-  const [card, setCard] = useState<Card>(DEMO);
-  const [list, setList] = useState(SEED);
+  const [card, setCard] = useStored<Card>("pawpass-card-v2", DEMO);
+  const [list, setList] = useStored<Customer[]>("pawpass-customers", SEED);
   const [wallet, setWallet] = useState("Apple Wallet");
   const [msg, setMsg] = useState("");
   const go = (t: string) => { setTab(t); window.history.pushState(null, "", "?tab=" + encodeURIComponent(t)); };
@@ -40,29 +35,32 @@ export default function Page() {
   const near = list.filter((c) => c.stamps < card.total && card.total - c.stamps <= 2).length;
   const marketing = ["Thông báo đẩy", "SMS marketing", "Email marketing"].includes(tab);
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-4 px-3 pb-10 md:flex-row">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-3 pb-10 pt-4 md:flex-row">
       <Toaster />
-      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#D9622B] to-[#E9854A] p-3 text-white md:w-56 md:flex-col">
-        {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold aria-[current=true]:bg-white aria-[current=true]:text-[#D9622B]"><Icon className="size-4" />{t}</button>)}
+      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#16324F] to-[#24507A] p-3 shadow-xl text-white md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:w-56 md:flex-col md:self-start md:overflow-y-auto">
+        {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold hover:bg-white/15 aria-[current=true]:bg-white aria-[current=true]:text-[#16324F] aria-[current=true]:shadow-lg"><Icon className="size-4" />{t}</button>)}
       </aside>
       <main className="min-w-0 flex-1 space-y-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <div><h1 className="text-2xl font-black">{tab.startsWith("signup") ? "Khách đăng ký" : tab}</h1><p className="text-sm opacity-70">{card.shop}</p></div>
+          <div><h1 className="text-4xl font-extrabold">{tab.startsWith("signup") ? "Khách đăng ký" : tab}</h1><p className="text-sm opacity-70">{card.shop}</p></div>
           <div className="flex gap-2"><button className={pill} onClick={() => go("Tổng quan")}>Hoạt động</button><button className={pill} onClick={() => go("signup-qr")}>Khách đăng ký</button><button className={main + " flex items-center gap-2"} onClick={() => go("Khách hàng")}><QrCode className="size-4" />Quét mã</button></div>
         </header>
 
         {tab.startsWith("signup") && <Signup card={card} sub={tab} setSub={go} />}
 
-        {tab === "Bắt đầu" && ["Thiết kế thẻ tích điểm", "Đặt mã QR đăng ký tại quầy", "Cài đặt máy quét", "Tải app cho nhân viên"].map((s, i) => <label key={s} className={box + " flex items-center gap-4 font-bold"}><input type="checkbox" className="size-5 accent-[#D9622B]" />{i + 1}. {s}</label>)}
+        {tab === "Bắt đầu" && (
+          <ol className="space-y-3">
+            {([["Thiết kế thẻ tích điểm", "Logo, màu, biểu tượng tem và phần quà.", "Thiết kế thẻ"], ["Đặt mã QR đăng ký tại quầy", "Tải mã hoặc biển in sẵn.", "signup-qr"], ["Thử đóng tem cho khách", "Tìm khách và thêm tem.", "Khách hàng"]] as const).map(([t, d, to], i) => (
+              <li key={t} className={box + " flex flex-wrap items-center gap-4"}>
+                <span className="grid size-9 place-items-center rounded-full bg-[#F3F6F2] font-black text-[#16324F]">{i + 1}</span>
+                <div className="min-w-40 flex-1"><b>{t}</b><p className="text-sm opacity-70">{d}</p></div>
+                <button className={main} onClick={() => go(to)}>Mở</button>
+              </li>
+            ))}
+          </ol>
+        )}
 
-        {tab === "Tổng quan" && (<>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[["Tổng khách", list.length], ["Tem đang có", list.reduce((a, c) => a + c.stamps, 0)], ["Sắp được quà", near], ["Đã đổi quà", 12]].map(([l, v]) => <div key={l} className={box}><b className="text-3xl">{v}</b><p className="text-sm">{l}</p></div>)}</div>
-          <div className={box}><p className="text-sm">Doanh thu ước tính từ khách quen, 30 ngày (số mẫu)</p><b className="text-4xl">8.450.000đ</b></div>
-          <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
-            <div className={box}><h2 className="font-bold">Tem đã đóng 7 ngày</h2><div className="mt-4 flex h-40 items-end gap-3">{[14, 9, 11, 18, 26, 41, 37].map((v, i) => <div key={i} title={`${v} tem`} className="flex-1 rounded-t-lg bg-[#E9854A]" style={{ height: `${v * 2.4}%` }} />)}</div></div>
-            <div className={box}><h2 className="font-bold">Hoạt động gần đây</h2>{["Minh Anh nhận 1 tem", "Thu Trang đủ thẻ", "Gia Bảo đăng ký"].map((a) => <p key={a} className="mt-3 text-sm">{a}</p>)}</div>
-          </div>
-        </>)}
+        {tab === "Tổng quan" && <Overview list={list} setList={setList} total={card.total} go={go} />}
 
         {tab === "Khách hàng" && <Customers list={list} setList={setList} total={card.total} />}
 
@@ -70,14 +68,19 @@ export default function Page() {
           <div className="flex gap-2">{["Apple Wallet", "Google Wallet"].map((w) => <button key={w} onClick={() => setWallet(w)} className={w === wallet ? main : pill}>{w}</button>)}</div>
           <div className="grid items-start gap-4 lg:grid-cols-2">
             <div className={box + " space-y-4"}>
-              <label className="block font-semibold">Logo<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (f) setCard({ ...card, logo: URL.createObjectURL(f) }); }} /></label>
+              <label className="block font-semibold">Logo<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setCard({ ...card, logo: r.result as string }); r.readAsDataURL(f); }} /></label>
               <label className="block font-semibold">Tên thẻ<input className={field} value={card.shop} onChange={(e) => setCard({ ...card, shop: e.target.value })} /></label>
               <label className="block font-semibold">Phần quà<input className={field} value={card.reward} onChange={(e) => setCard({ ...card, reward: e.target.value })} /></label>
-              <label className="block font-semibold">Số tem: {card.total}<input type="range" min={3} max={12} className="w-full accent-[#D9622B]" value={card.total} onChange={(e) => setCard({ ...card, total: +e.target.value })} /></label>
-              <div className="grid grid-cols-2 gap-3">{([["color", "Màu nền"], ["strip", "Màu dải tem"], ["text", "Màu chữ"], ["label", "Màu nhãn"]] as const).map(([k, t]) => <label key={k} className="flex items-center gap-2 font-semibold"><input type="color" value={card[k]} onChange={(e) => setCard({ ...card, [k]: e.target.value })} />{t}</label>)}</div>
-              <button className={main} onClick={demo}>Lưu thiết kế</button>
+              <label className="block font-semibold">Số tem: {card.total}<input type="range" min={3} max={12} className="w-full accent-[#16324F]" value={card.total} onChange={(e) => setCard({ ...card, total: +e.target.value })} /></label>
+              <div className="flex flex-wrap gap-2">{([["Cam đất", "#16324F", "#F3F6F2"], ["Rêu", "#1F5C4A", "#DCEBE3"], ["Than", "#2A2320", "#EFE7DF"], ["Mận", "#8C2F55", "#F6DFE8"], ["Kem", "#EFE9D8", "#EA9086"]] as const).map(([n, color, strip]) => <button key={n} aria-pressed={card.color === color} onClick={() => setCard({ ...card, color, strip })} className={pill + " flex items-center gap-2 aria-pressed:border-[#16324F] aria-pressed:ring-2 aria-pressed:ring-[#16324F]"}><span className="size-4 rounded-full" style={{ background: color }} />{n}</button>)}</div>
+              <div className="grid grid-cols-2 gap-3 font-semibold">{([["Màu nền thẻ", "color", card.color], ["Màu dải tem", "strip", card.strip ?? "#EA9086"], ["Màu chữ", "text", card.text ?? "#000000"], ["Màu nhãn", "label", card.label ?? "#000000"]] as const).map(([l, k, v]) => <label key={k} className="flex items-center gap-2"><input type="color" value={v} onChange={(e) => setCard({ ...card, [k]: e.target.value })} />{l}</label>)}</div>
+              <button className={pill + " self-start"} onClick={() => setCard({ ...card, text: undefined, label: undefined })}>Tự chọn màu chữ tương phản</button>
+              <div className="flex items-center gap-2 font-semibold">Biểu tượng quà{(Object.keys(REWARDS) as (keyof typeof REWARDS)[]).map((k) => { const R = REWARDS[k]; return <button key={k} aria-label={k} aria-pressed={(card.rewardIcon ?? "gift") === k} onClick={() => setCard({ ...card, rewardIcon: k })} className={pill + " aria-pressed:ring-2 aria-pressed:ring-[#16324F]"}><R className="size-4" /></button>; })}</div>
+              <div className="flex items-center gap-2 font-semibold">Biểu tượng tem{(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((k) => { const Icon = ICONS[k]; return <button key={k} aria-label={k} aria-pressed={(card.icon ?? "paw") === k} onClick={() => setCard({ ...card, icon: k })} className={pill + " aria-pressed:border-[#16324F] aria-pressed:text-[#16324F]"}><Icon className="size-4" /></button>; })}</div>
+              <p className="text-sm opacity-60">Thay đổi được tự lưu trên trình duyệt này.</p>
+              <button className={main} onClick={() => go("signup-qr")}>Tiếp: lấy mã QR đăng ký</button>
             </div>
-            <div className="flex flex-col items-center gap-2"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} /></div>
+            <div className="flex flex-col items-center gap-4 rounded-[32px] bg-gradient-to-br from-[#DDE8F0] to-[#F6C8AE] p-8 lg:sticky lg:top-4"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} /></div>
           </div>
         </>)}
 

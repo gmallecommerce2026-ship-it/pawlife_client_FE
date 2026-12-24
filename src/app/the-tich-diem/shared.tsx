@@ -1,36 +1,65 @@
 "use client";
-import { PawPrint, Gift } from "lucide-react";
+import { PawPrint, Gift, Coffee, Bone, Award } from "lucide-react";
+import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 
-export type Card = { shop: string; reward: string; total: number; color: string; logo?: string; strip: string; text: string; label: string };
-export const DEMO: Card = { shop: "Mèo Mướp Coffee", reward: "1 ly nước miễn phí", total: 9, color: "#E8E6D4", strip: "#EA9086", text: "#000000", label: "#B4483C" };
-export const btn = "rounded-full bg-[#F09E5B] px-6 py-3 font-bold text-[#2A2320] hover:bg-[#ffb173] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2A2320] disabled:opacity-40";
+export type Card = { shop: string; reward: string; total: number; color: string; logo?: string; strip?: string; icon?: keyof typeof ICONS; rewardIcon?: keyof typeof REWARDS; text?: string; label?: string };
+export const REWARDS = { gift: Gift, coffee: Coffee, award: Award };
+export const ICONS = { paw: PawPrint, coffee: Coffee, bone: Bone };
+export const SEED = [
+  { name: "Minh Anh", phone: "0901 000 001", stamps: 9 },
+  { name: "Quốc Huy", phone: "0901 000 002", stamps: 3 },
+  { name: "Thu Trang", phone: "0901 000 003", stamps: 10 },
+  { name: "Gia Bảo", phone: "0901 000 004", stamps: 1 },
+];
+export const DEMO: Card = { shop: "Mèo Mướp Coffee", reward: "1 ly nước miễn phí", total: 10, color: "#E8E6D4", strip: "#EA9086", label: "#B4544A" };
+export const btn = "rounded-full bg-[#F2B705] px-6 py-3 font-bold text-[#2A2320] hover:bg-[#ffb173] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2A2320] disabled:opacity-40";
 export const field = "w-full rounded-xl border border-[#2A2320]/20 bg-white px-4 py-3 text-[#2A2320]";
 
+// Lưu trên trình duyệt để trang quản lý và trang đăng ký dùng chung (bản demo)
+export function useStored<T>(key: string, init: T) {
+  const [value, setValue] = useState(init);
+  useEffect(() => { try { const s = localStorage.getItem(key); if (s) setValue(JSON.parse(s)); } catch {} }, [key]);
+  const set = (next: T) => { setValue(next); try { localStorage.setItem(key, JSON.stringify(next)); } catch {} };
+  return [value, set] as const;
+}
+
+const ink = (hex: string) => { const n = parseInt(hex.slice(1), 16); return (n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 > 160 ? "#2A2320" : "#FFFFFF"; };
+
 export function StampCard({ card = DEMO, filled = 5, name = "Minh Anh", onStamp }: { card?: Card; filled?: number; name?: string; onStamp?: () => void }) {
-  const cols = Math.max(3, Math.ceil(card.total / 2));
-  const cap = "text-[11px] font-medium uppercase";
+  const fg = card.text ?? ink(card.color), label = card.label ?? fg;
+  const strip = card.strip ?? "#EA9086";
+  const Icon = ICONS[card.icon ?? "paw"], Reward = REWARDS[card.rewardIcon ?? "gift"];
+  const top = Math.floor(card.total / 2), per = Math.ceil(card.total / 2);
+  const Label = ({ children }: { children: React.ReactNode }) => <span className="block text-[11px] font-semibold uppercase leading-tight" style={{ color: label }}>{children}</span>;
   return (
-    <div className="flex aspect-[375/500] w-full max-w-[375px] flex-col overflow-hidden rounded-2xl shadow-xl" style={{ background: card.color, color: card.text }}>
-      <div className="flex h-[58px] shrink-0 items-center justify-between gap-3 px-4">
-        <div className="flex min-w-0 items-center gap-2">{card.logo ? <img src={card.logo} alt={card.shop} className="h-9 max-w-32 object-contain" /> : <><PawPrint className="size-7 shrink-0" /><span className="truncate font-bold">{card.shop}</span></>}</div>
-        <div className="shrink-0 text-right leading-tight"><p className={cap} style={{ color: card.label }}>Member</p><p className="text-lg">{name}</p></div>
+    <div className="w-full max-w-[22rem] overflow-hidden rounded-2xl text-left shadow-[0_12px_32px_-8px_rgba(0,0,0,.25)]" style={{ background: card.color, color: fg, fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif" }}>
+      <div className="flex h-16 items-center justify-between gap-3 px-4">
+        <span className="flex min-w-0 items-center gap-2 font-semibold">
+          {card.logo && <img src={card.logo} alt="" className="h-10 max-w-32 object-contain" />}
+          <span className="truncate">{card.shop}</span>
+        </span>
+        <span className="shrink-0 text-right"><Label>Thành viên</Label>{name}</span>
       </div>
-      <button type="button" onClick={onStamp} disabled={!onStamp} aria-label={`Đã có ${filled}/${card.total} tem`} className="flex aspect-[375/150] w-full shrink-0 flex-wrap content-center justify-center gap-x-3 gap-y-3 px-5" style={{ background: card.strip }}>
-        {Array.from({ length: card.total }, (_, i) => {
-          const Icon = i === card.total - 1 ? Gift : PawPrint;
-          return (
-            <span key={i} className="grid aspect-square max-w-[52px] place-items-center rounded-full bg-[#F4F4F4] text-black" style={{ width: `calc((100% - ${(cols - 1) * 12}px) / ${cols})` }}>
-              {(i < filled || i === card.total - 1) && <Icon className="size-3/5" />}
-            </span>
-          );
-        })}
+      <button type="button" onClick={onStamp} disabled={!onStamp} aria-label={`Đã có ${filled}/${card.total} tem`} className="flex aspect-[375/144] w-full flex-col justify-center gap-[4%] px-3" style={{ background: strip }}>
+        {[[0, top], [top, card.total]].map(([from, to]) => (
+          <span key={from} className="flex w-full justify-center gap-[3.5%]">
+            {Array.from({ length: to - from }, (_, k) => {
+              const i = from + k, last = i === card.total - 1;
+              return (
+                <span key={i} className="grid aspect-square shrink-0 place-items-center rounded-full bg-[#F5F5F5] text-[#1C1C1E]" style={{ width: per > 5 ? "13%" : "15%" }}>
+                  {last ? <Reward className="size-[55%]" strokeWidth={1.6} /> : i < filled && <Icon className="size-[55%]" />}
+                </span>
+              );
+            })}
+          </span>
+        ))}
       </button>
       <div className="flex justify-between gap-4 px-4 pt-3 text-sm">
-        <div><p className={cap} style={{ color: card.label }}>Reward</p><p>Đủ {card.total} tem: {card.reward}</p></div>
-        <div className="shrink-0 text-right"><p className={cap} style={{ color: card.label }}>Stamps</p><p>{filled} / {card.total}</p></div>
+        <p><Label>Phần thưởng</Label>{card.reward}</p>
+        <p className="shrink-0 text-right"><Label>Tem</Label>{Math.min(filled, card.total)} / {card.total}</p>
       </div>
-      <div className="mx-auto mb-5 mt-auto rounded-xl bg-white p-3.5"><QRCodeSVG value="PAWPASS-DEMO-0042" size={110} /></div>
+      <div className="mx-auto mb-5 mt-20 w-fit rounded-xl bg-white p-3"><QRCodeSVG value="PAWPASS-DEMO-0042" size={116} /></div>
     </div>
   );
 }
