@@ -2,12 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { PawPrint, Gift, Plus, RotateCcw } from "lucide-react";
 import { StampCard, DEMO } from "./shared";
+import Gift3D from "./gift3d";
 
 const css = `.st,.st *{transform-style:preserve-3d}
 @keyframes orbit{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
 @keyframes flip{to{transform:rotateY(360deg)}}
-@keyframes burst{from{transform:translate3d(0,0,0) scale(.3)}to{transform:translate3d(var(--x),var(--y),var(--z)) rotate(260deg) scale(1.3);opacity:0}}
-@keyframes float{50%{translate:0 -14px}}
 @media(prefers-reduced-motion:reduce){.st *{animation:none!important;transition:none!important}}`;
 
 export function Coin() {
@@ -37,8 +36,7 @@ export function GiftBox({ open }: { open: boolean }) {
 
 export default function Stage() {
   const [n, setN] = useState(3);
-  const [hit, setHit] = useState(0);
-  const [google, setGoogle] = useState(false);
+    const [google, setGoogle] = useState(false);
   const rotor = useRef<HTMLDivElement>(null);
   const rot = useRef({ x: 4, y: -18, drag: false, px: 0, py: 0, idle: 0 });
   const full = n >= DEMO.total;
@@ -74,16 +72,13 @@ export default function Stage() {
             <PawPrint className="size-28" /><b className="num text-4xl">PawPass</b>
           </div>
         </div>
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          {hit > 0 && full && Array.from({ length: 24 }, (_, i) => <PawPrint key={`${hit}-${i}`} className="absolute left-1/2 top-1/2 size-6" style={{ color: ["#F2B705", "#FF6B72", "#5EE0A0", "#7FB2FF"][i % 4], animation: "burst 1.5s .7s ease-out both", "--x": `${Math.cos(i * 0.9) * (120 + (i % 5) * 35)}px`, "--y": `${Math.sin(i * 0.9) * (140 + (i % 4) * 45)}px`, "--z": `${(i % 6) * 60}px` } as React.CSSProperties} />)}
-        </div>
-        <div className="pointer-events-none absolute -right-1 bottom-0 scale-75" style={{ animation: "float 3s ease-in-out infinite" }}><GiftBox open={full} /></div>
       </div>
+        <Gift3D open={full} />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <div className="flex items-center gap-3 rounded-full border border-[#ECE9E6] bg-white/80 py-1.5 pl-5 pr-1.5 text-sm shadow-sm backdrop-blur">
           <span aria-live="polite" className="tabular-nums">{full ? "Đủ tem, mở quà!" : `${n}/${DEMO.total} tem`}</span>
-          <button onClick={() => { setN(full ? 0 : n + 1); setHit(full ? 0 : hit + 1); if (!full) window.dispatchEvent(new Event("pp-stamp")); }} aria-label={full ? "Chơi lại" : "Thêm một tem"} className="grid size-9 place-items-center rounded-full bg-[#16324F] text-white transition-transform active:scale-90">{full ? <RotateCcw className="size-4" /> : <Plus className="size-4" />}</button>
+          <button onClick={() => { setN(full ? 0 : n + 1); if (!full) window.dispatchEvent(new Event("pp-stamp")); }} aria-label={full ? "Chơi lại" : "Thêm một tem"} className="grid size-9 place-items-center rounded-full bg-[#16324F] text-white transition-transform active:scale-90">{full ? <RotateCcw className="size-4" /> : <Plus className="size-4" />}</button>
         </div>
         <div className="flex rounded-full border border-[#ECE9E6] bg-white/80 p-1 text-sm shadow-sm backdrop-blur">
           {["Apple", "Google"].map((w, i) => <button key={w} aria-pressed={google === !!i} onClick={() => setGoogle(!!i)} className="rounded-full px-4 py-2 aria-pressed:bg-[#16324F] aria-pressed:text-white">{w}</button>)}
