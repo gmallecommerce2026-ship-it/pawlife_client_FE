@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { Rocket, BarChart3, Users, CreditCard, Truck, MapPin, Bell, MessageSquare, Mail, Gift, Settings, QrCode } from "lucide-react";
 import Signup from "./signup";
+import Customers from "./customers";
 import { Card, DEMO, StampCard, field } from "../shared";
 
 const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["SMS marketing", MessageSquare], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", Settings]] as const;
@@ -27,7 +28,6 @@ export default function Page() {
   const [tab, setTab] = useState<string>("Tổng quan");
   const [card, setCard] = useState<Card>(DEMO);
   const [list, setList] = useState(SEED);
-  const [q, setQ] = useState("");
   const [wallet, setWallet] = useState("Apple Wallet");
   const [msg, setMsg] = useState("");
   const go = (t: string) => { setTab(t); window.history.pushState(null, "", "?tab=" + encodeURIComponent(t)); };
@@ -37,7 +37,6 @@ export default function Page() {
     window.addEventListener("popstate", read);
     return () => window.removeEventListener("popstate", read);
   }, []);
-  const add = (phone: string, d: number) => setList((l) => l.map((c) => (c.phone === phone ? { ...c, stamps: Math.max(0, Math.min(card.total, c.stamps + d)) } : c)));
   const near = list.filter((c) => c.stamps < card.total && card.total - c.stamps <= 2).length;
   const marketing = ["Thông báo đẩy", "SMS marketing", "Email marketing"].includes(tab);
   return (
@@ -65,14 +64,7 @@ export default function Page() {
           </div>
         </>)}
 
-        {tab === "Khách hàng" && (
-          <div className={box + " overflow-x-auto"}>
-            <input aria-label="Tìm khách" placeholder="Tìm tên hoặc số điện thoại" value={q} onChange={(e) => setQ(e.target.value)} className={field} />
-            <table className="mt-3 w-full text-left text-sm"><thead><tr><th className="py-2">Khách</th><th>Điện thoại</th><th>Tem</th><th>Điều chỉnh</th></tr></thead><tbody>
-              {list.filter((c) => (c.name + c.phone).toLowerCase().includes(q.toLowerCase())).map((c) => <tr key={c.phone} className="border-t"><td className="py-3 font-bold">{c.name}</td><td>{c.phone}</td><td>{Math.min(c.stamps, card.total)}/{card.total}</td><td className="space-x-2 whitespace-nowrap"><button className={pill} aria-label="Bớt tem" onClick={() => add(c.phone, -1)}>−</button>{c.stamps >= card.total ? <button className={main} onClick={() => add(c.phone, -card.total)}>Đổi quà</button> : <button className={main} onClick={() => add(c.phone, 1)}>+1 tem</button>}</td></tr>)}
-            </tbody></table>
-          </div>
-        )}
+        {tab === "Khách hàng" && <Customers list={list} setList={setList} total={card.total} />}
 
         {tab === "Thiết kế thẻ" && (<>
           <div className="flex gap-2">{["Apple Wallet", "Google Wallet"].map((w) => <button key={w} onClick={() => setWallet(w)} className={w === wallet ? main : pill}>{w}</button>)}</div>
