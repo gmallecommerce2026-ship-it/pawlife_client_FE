@@ -7,16 +7,16 @@ import { Card, field } from "../shared";
 
 const TABS = [["signup-qr", "Mã QR", QrCode], ["signup-sign", "Biển tại quầy", Printer], ["signup-page", "Trang đăng ký", Globe]] as const;
 const SIZES = { "A5 để quầy": 850, "Vuông để bàn": 600, "Đứng dài": 1050 };
-const COLORS = ["#16324F", "#2A2320", "#1F5C4A", "#2E4A9E", "#8C2F55"];
+const COLORS = ["#D9622B", "#2A2320", "#1F5C4A", "#2E4A9E", "#8C2F55"];
 const box = "rounded-2xl border border-black/5 bg-white p-5 shadow-sm";
-const main = "inline-flex items-center justify-center gap-2 rounded-xl bg-[#16324F] px-4 py-2.5 text-sm font-bold text-white hover:brightness-110";
+const main = "inline-flex items-center justify-center gap-2 rounded-xl bg-[#D9622B] px-4 py-2.5 text-sm font-bold text-white hover:brightness-110";
 const ghost = "inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white px-4 py-2.5 text-sm font-bold";
 const save = (href: string, name: string) => { const a = document.createElement("a"); a.href = href; a.download = name; a.click(); toast.success("Đã tải " + name); };
 
 export default function Signup({ card, sub, setSub }: { card: Card; sub: string; setSub: (s: string) => void }) {
   const [title, setTitle] = useState("Quét để tích điểm");
   const [note, setNote] = useState("Không cần tải app");
-  const [color, setColor] = useState(card.color);
+  const [color, setColor] = useState(card.strip);
   const [size, setSize] = useState<keyof typeof SIZES>("A5 để quầy");
   const qr = useRef<HTMLCanvasElement>(null);
   const sign = useRef<SVGSVGElement>(null);
@@ -37,16 +37,16 @@ export default function Signup({ card, sub, setSub }: { card: Card; sub: string;
   return (
     <div className="space-y-4">
       <div role="tablist" className="grid grid-cols-3 gap-1 rounded-2xl bg-black/5 p-1">
-        {TABS.map(([id, label, Icon]) => <button role="tab" key={id} aria-selected={sub === id} onClick={() => setSub(id)} className="flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-bold aria-selected:bg-[#16324F] aria-selected:text-white aria-selected:shadow"><Icon className="size-4" />{label}</button>)}
+        {TABS.map(([id, label, Icon]) => <button role="tab" key={id} aria-selected={sub === id} onClick={() => setSub(id)} className="flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-bold aria-selected:bg-[#D9622B] aria-selected:text-white aria-selected:shadow"><Icon className="size-4" />{label}</button>)}
       </div>
 
       {sub === "signup-qr" && (
         <div className="grid items-start gap-4 lg:grid-cols-2">
           <ol className="space-y-3">
-            {[["Tải mã QR", "Ảnh PNG độ phân giải cao, dùng để in."], ["Thiết kế biển", "Thêm lời mời và màu quán ở tab Biển tại quầy."], ["Đặt nơi khách dễ thấy", "Quầy thu ngân, bàn ngồi hoặc cửa ra vào."]].map(([t, d], i) => <li key={t} className={box + " flex gap-4"}><span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#16324F] text-sm font-bold text-white">{i + 1}</span><div><b>{t}</b><p className="text-sm opacity-70">{d}</p></div></li>)}
+            {[["Tải mã QR", "Ảnh PNG độ phân giải cao, dùng để in."], ["Thiết kế biển", "Thêm lời mời và màu quán ở tab Biển tại quầy."], ["Đặt nơi khách dễ thấy", "Quầy thu ngân, bàn ngồi hoặc cửa ra vào."]].map(([t, d], i) => <li key={t} className={box + " flex gap-4"}><span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#D9622B] text-sm font-bold text-white">{i + 1}</span><div><b>{t}</b><p className="text-sm opacity-70">{d}</p></div></li>)}
           </ol>
           <div className={box + " flex flex-col items-center gap-4"}>
-            <div className="rounded-3xl p-5" style={{ background: card.color }}><div className="rounded-2xl bg-white p-4"><QRCodeCanvas ref={qr} value={url} size={1024} style={{ width: 220, height: 220 }} /></div></div>
+            <div className="rounded-3xl p-5" style={{ background: card.strip }}><div className="rounded-2xl bg-white p-4"><QRCodeCanvas ref={qr} value={url} size={1024} style={{ width: 220, height: 220 }} /></div></div>
             <div className="flex flex-wrap justify-center gap-2">
               <button className={main} onClick={() => save(qr.current!.toDataURL(), "ma-qr.png")}><Download className="size-4" />Tải mã QR</button>
               <button className={ghost} onClick={() => navigator.clipboard.writeText(url).then(() => toast.success("Đã chép liên kết"), () => toast.error("Không chép được, hãy mở trang rồi chép địa chỉ"))}><Copy className="size-4" />Chép liên kết</button>
@@ -61,9 +61,9 @@ export default function Signup({ card, sub, setSub }: { card: Card; sub: string;
           <div className={box + " space-y-4"}>
             <label className="block font-semibold">Tiêu đề<input maxLength={24} className={field} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
             <label className="block font-semibold">Dòng phụ<input maxLength={36} className={field} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-            <div className="flex gap-3">{COLORS.map((c) => <button key={c} aria-label={"Màu " + c} aria-pressed={c === color} onClick={() => setColor(c)} className="size-9 rounded-full ring-[#24507A] ring-offset-2 aria-pressed:ring-4" style={{ background: c }} />)}</div>
+            <div className="flex gap-3">{COLORS.map((c) => <button key={c} aria-label={"Màu " + c} aria-pressed={c === color} onClick={() => setColor(c)} className="size-9 rounded-full ring-[#E9854A] ring-offset-2 aria-pressed:ring-4" style={{ background: c }} />)}</div>
             {sub === "signup-sign" && (<>
-              <div className="flex flex-wrap gap-2">{(Object.keys(SIZES) as (keyof typeof SIZES)[]).map((s) => <button key={s} aria-pressed={s === size} onClick={() => setSize(s)} className={ghost + " aria-pressed:border-[#16324F] aria-pressed:text-[#16324F]"}>{s}</button>)}</div>
+              <div className="flex flex-wrap gap-2">{(Object.keys(SIZES) as (keyof typeof SIZES)[]).map((s) => <button key={s} aria-pressed={s === size} onClick={() => setSize(s)} className={ghost + " aria-pressed:border-[#D9622B] aria-pressed:text-[#D9622B]"}>{s}</button>)}</div>
               <button className={main + " w-full"} onClick={downloadSign}><Download className="size-4" />Tải biển PNG</button>
             </>)}
           </div>

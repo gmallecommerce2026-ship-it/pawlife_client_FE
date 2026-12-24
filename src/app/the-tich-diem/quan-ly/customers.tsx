@@ -6,7 +6,7 @@ import { field } from "../shared";
 
 export type Customer = { name: string; phone: string; stamps: number; log?: string[] };
 const btn = "inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white px-4 py-2 text-sm font-bold disabled:opacity-40";
-const main = btn + " !border-transparent !bg-[#16324F] text-white";
+const main = btn + " !border-transparent !bg-[#D9622B] text-white";
 
 export default function Customers({ list, setList, total }: { list: Customer[]; setList: (l: Customer[]) => void; total: number }) {
   const [q, setQ] = useState("");
@@ -52,10 +52,10 @@ export default function Customers({ list, setList, total }: { list: Customer[]; 
           <thead className="border-b opacity-60"><tr><th className="p-4">Khách</th><th>Điện thoại</th><th>Tiến độ</th><th className="p-4 text-right">Thao tác</th></tr></thead>
           <tbody>
             {rows.map((c) => (
-              <tr key={c.phone} className="border-b last:border-0 hover:bg-[#16324F]/5">
+              <tr key={c.phone} className="border-b last:border-0 hover:bg-[#D9622B]/5">
                 <td className="p-4 font-bold">{c.name}</td>
                 <td className="whitespace-nowrap pr-3">{c.phone}</td>
-                <td><div className="flex items-center gap-2"><div className="h-2 w-24 rounded-full bg-black/10"><div className="h-2 rounded-full bg-[#16324F]" style={{ width: `${Math.min(c.stamps / total, 1) * 100}%` }} /></div><span className="whitespace-nowrap">{c.stamps >= total ? "Đủ tem" : `${c.stamps}/${total}`}</span></div></td>
+                <td><div className="flex items-center gap-2"><div className="h-2 w-24 rounded-full bg-black/10"><div className="h-2 rounded-full bg-[#D9622B]" style={{ width: `${Math.min(c.stamps / total, 1) * 100}%` }} /></div><span className="whitespace-nowrap">{c.stamps >= total ? "Đủ tem" : `${c.stamps}/${total}`}</span></div></td>
                 <td className="p-4 text-right"><button className={btn} onClick={() => open(c)}><SlidersHorizontal className="size-4" />Điều chỉnh</button></td>
               </tr>
             ))}
