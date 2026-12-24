@@ -21,7 +21,7 @@ const demo = () => toast("Bản demo: tính năng chưa kết nối");
 
 export default function Page() {
   const [tab, setTab] = useState<string>("Tổng quan");
-  const [card, setCard] = useStored<Card>("pawpass-card-v2", DEMO);
+  const [card, setCard] = useStored<Card>("pawpass-card-v3", DEMO);
   const [list, setList] = useStored<Customer[]>("pawpass-customers", SEED);
   const [wallet, setWallet] = useState("Apple Wallet");
   const [msg, setMsg] = useState("");

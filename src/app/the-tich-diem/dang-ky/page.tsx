@@ -8,7 +8,7 @@ export default function Page() {
   const [phone, setPhone] = useState("");
   const [pet, setPet] = useState("");
   const [done, setDone] = useState(false);
-  const [card] = useStored<Card>("pawpass-card-v2", DEMO);
+  const [card] = useStored<Card>("pawpass-card-v3", DEMO);
   const [list, setList] = useStored<{ name: string; phone: string; stamps: number; log?: string[] }[]>("pawpass-customers", SEED);
   const found = list.find((c) => c.phone.replace(/ /g, "") === phone);
   const join = () => {

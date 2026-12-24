@@ -16,7 +16,7 @@ export default function Page() {
         </div>
         <div className="flex flex-col items-center gap-5">
           <StampCard name="Bông" filled={n} />
-          <button onClick={() => setN(n >= 10 ? 0 : n + 1)} className="flex items-center gap-2 rounded-2xl border-b-8 border-[#8F1F26] bg-[#D7373F] px-8 py-4 font-extrabold text-white active:translate-y-1 active:border-b-4"><Stamp />{n >= 10 ? "Đổi quà, làm thẻ mới" : "Thêm tem thử"}</button>
+          <button onClick={() => setN(n >= 9 ? 0 : n + 1)} className="flex items-center gap-2 rounded-2xl border-b-8 border-[#8F1F26] bg-[#D7373F] px-8 py-4 font-extrabold text-white active:translate-y-1 active:border-b-4"><Stamp />{n >= 9 ? "Đổi quà, làm thẻ mới" : "Thêm tem thử"}</button>
         </div>
       </section>
       <ol className="grid gap-5 md:grid-cols-3">
