@@ -1,22 +1,18 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
-import { Stamp } from "lucide-react";
-import { StampCard } from "./shared";
+import Stage from "./stage";
 
 export default function Page() {
-  const [n, setN] = useState(3);
   return (
     <main className="mx-auto max-w-6xl px-5 pb-20">
-      <section className="grid items-center gap-12 py-12 lg:grid-cols-[1.2fr_1fr]">
-        <div>
-          <h1 className="text-6xl font-extrabold leading-[1.05] md:text-8xl">Boss nào cũng có thẻ tích điểm riêng</h1>
-          <p className="my-6 max-w-md text-lg">Mỗi lần ghé quán, spa hay pet shop là thêm một tem. Đủ tem thì nhận quà của quán.</p>
-          <Link href="/the-tich-diem/dang-ky" className="inline-block rounded-full bg-[#D7373F] px-7 py-4 font-extrabold text-white">Nhận thẻ cho boss</Link>
-        </div>
-        <div className="flex flex-col items-center gap-5">
-          <StampCard name="Bông" filled={n} />
-          <button onClick={() => setN(n >= 9 ? 0 : n + 1)} className="flex items-center gap-2 rounded-2xl border-b-8 border-[#8F1F26] bg-[#D7373F] px-8 py-4 font-extrabold text-white active:translate-y-1 active:border-b-4"><Stamp />{n >= 9 ? "Đổi quà, làm thẻ mới" : "Thêm tem thử"}</button>
+      <section className="relative left-1/2 mb-14 w-screen -translate-x-1/2 overflow-hidden bg-[radial-gradient(ellipse_at_70%_40%,#2F6394,#16324F_45%,#081726)] px-5 py-12 text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+          <div>
+            <h1 className="text-6xl font-extrabold leading-[1.05] md:text-8xl">Boss nào cũng có thẻ <span className="bg-gradient-to-b from-[#FFF3B0] to-[#F2B705] bg-clip-text text-transparent">tích điểm vàng</span></h1>
+            <p className="my-6 max-w-md text-lg opacity-80">Mỗi lần ghé quán là một đồng xu dấu chân. Đủ xu thì mở hộp quà.</p>
+            <Link href="/the-tich-diem/dang-ky" className="inline-block rounded-full bg-white px-7 py-4 font-extrabold text-[#16324F]">Nhận thẻ cho boss</Link>
+          </div>
+          <Stage />
         </div>
       </section>
       <ol className="grid gap-5 md:grid-cols-3">
