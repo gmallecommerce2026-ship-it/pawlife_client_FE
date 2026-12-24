@@ -3,16 +3,11 @@ import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { Rocket, BarChart3, Users, CreditCard, Truck, MapPin, Bell, MessageSquare, Mail, Gift, Settings, QrCode } from "lucide-react";
 import Signup from "./signup";
-import Customers from "./customers";
-import { Card, DEMO, StampCard, field } from "../shared";
+import Customers, { type Customer } from "./customers";
+import Overview from "./overview";
+import { Card, DEMO, ICONS, SEED, StampCard, field, useStored } from "../shared";
 
 const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["SMS marketing", MessageSquare], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", Settings]] as const;
-const SEED = [
-  { name: "Minh Anh", phone: "0901 000 001", stamps: 9 },
-  { name: "Quốc Huy", phone: "0901 000 002", stamps: 3 },
-  { name: "Thu Trang", phone: "0901 000 003", stamps: 10 },
-  { name: "Gia Bảo", phone: "0901 000 004", stamps: 1 },
-];
 const ROWS: Record<string, string[]> = {
   "Đặt trước": ["Bật nhận đơn đặt trước", "Thực đơn", "Giờ nhận đơn"],
   "Định vị": ["Nhắc khách khi đến gần quán", "Địa chỉ quán", "Bán kính 100 m"],
@@ -26,8 +21,8 @@ const demo = () => toast("Bản demo: tính năng chưa kết nối");
 
 export default function Page() {
   const [tab, setTab] = useState<string>("Tổng quan");
-  const [card, setCard] = useState<Card>(DEMO);
-  const [list, setList] = useState(SEED);
+  const [card, setCard] = useStored<Card>("pawpass-card", DEMO);
+  const [list, setList] = useStored<Customer[]>("pawpass-customers", SEED);
   const [wallet, setWallet] = useState("Apple Wallet");
   const [msg, setMsg] = useState("");
   const go = (t: string) => { setTab(t); window.history.pushState(null, "", "?tab=" + encodeURIComponent(t)); };
@@ -42,7 +37,7 @@ export default function Page() {
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-4 px-3 pb-10 md:flex-row">
       <Toaster />
-      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#D9622B] to-[#E9854A] p-3 text-white md:w-56 md:flex-col">
+      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#D9622B] to-[#E9854A] p-3 text-white md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:w-56 md:flex-col md:self-start md:overflow-y-auto">
         {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold aria-[current=true]:bg-white aria-[current=true]:text-[#D9622B]"><Icon className="size-4" />{t}</button>)}
       </aside>
       <main className="min-w-0 flex-1 space-y-4">
@@ -53,16 +48,19 @@ export default function Page() {
 
         {tab.startsWith("signup") && <Signup card={card} sub={tab} setSub={go} />}
 
-        {tab === "Bắt đầu" && ["Thiết kế thẻ tích điểm", "Đặt mã QR đăng ký tại quầy", "Cài đặt máy quét", "Tải app cho nhân viên"].map((s, i) => <label key={s} className={box + " flex items-center gap-4 font-bold"}><input type="checkbox" className="size-5 accent-[#D9622B]" />{i + 1}. {s}</label>)}
+        {tab === "Bắt đầu" && (
+          <ol className="space-y-3">
+            {([["Thiết kế thẻ tích điểm", "Logo, màu, biểu tượng tem và phần quà.", "Thiết kế thẻ"], ["Đặt mã QR đăng ký tại quầy", "Tải mã hoặc biển in sẵn.", "signup-qr"], ["Thử đóng tem cho khách", "Tìm khách và thêm tem.", "Khách hàng"]] as const).map(([t, d, to], i) => (
+              <li key={t} className={box + " flex flex-wrap items-center gap-4"}>
+                <span className="grid size-9 place-items-center rounded-full bg-[#FBE9DC] font-black text-[#D9622B]">{i + 1}</span>
+                <div className="min-w-40 flex-1"><b>{t}</b><p className="text-sm opacity-70">{d}</p></div>
+                <button className={main} onClick={() => go(to)}>Mở</button>
+              </li>
+            ))}
+          </ol>
+        )}
 
-        {tab === "Tổng quan" && (<>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[["Tổng khách", list.length], ["Tem đang có", list.reduce((a, c) => a + c.stamps, 0)], ["Sắp được quà", near], ["Đã đổi quà", 12]].map(([l, v]) => <div key={l} className={box}><b className="text-3xl">{v}</b><p className="text-sm">{l}</p></div>)}</div>
-          <div className={box}><p className="text-sm">Doanh thu ước tính từ khách quen, 30 ngày (số mẫu)</p><b className="text-4xl">8.450.000đ</b></div>
-          <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
-            <div className={box}><h2 className="font-bold">Tem đã đóng 7 ngày</h2><div className="mt-4 flex h-40 items-end gap-3">{[14, 9, 11, 18, 26, 41, 37].map((v, i) => <div key={i} title={`${v} tem`} className="flex-1 rounded-t-lg bg-[#E9854A]" style={{ height: `${v * 2.4}%` }} />)}</div></div>
-            <div className={box}><h2 className="font-bold">Hoạt động gần đây</h2>{["Minh Anh nhận 1 tem", "Thu Trang đủ thẻ", "Gia Bảo đăng ký"].map((a) => <p key={a} className="mt-3 text-sm">{a}</p>)}</div>
-          </div>
-        </>)}
+        {tab === "Tổng quan" && <Overview list={list} total={card.total} go={go} />}
 
         {tab === "Khách hàng" && <Customers list={list} setList={setList} total={card.total} />}
 
@@ -70,12 +68,15 @@ export default function Page() {
           <div className="flex gap-2">{["Apple Wallet", "Google Wallet"].map((w) => <button key={w} onClick={() => setWallet(w)} className={w === wallet ? main : pill}>{w}</button>)}</div>
           <div className="grid items-start gap-4 lg:grid-cols-2">
             <div className={box + " space-y-4"}>
-              <label className="block font-semibold">Logo<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (f) setCard({ ...card, logo: URL.createObjectURL(f) }); }} /></label>
+              <label className="block font-semibold">Logo<input type="file" accept="image/*" className={field} onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setCard({ ...card, logo: r.result as string }); r.readAsDataURL(f); }} /></label>
               <label className="block font-semibold">Tên thẻ<input className={field} value={card.shop} onChange={(e) => setCard({ ...card, shop: e.target.value })} /></label>
               <label className="block font-semibold">Phần quà<input className={field} value={card.reward} onChange={(e) => setCard({ ...card, reward: e.target.value })} /></label>
               <label className="block font-semibold">Số tem: {card.total}<input type="range" min={3} max={12} className="w-full accent-[#D9622B]" value={card.total} onChange={(e) => setCard({ ...card, total: +e.target.value })} /></label>
-              <label className="flex items-center gap-3 font-semibold">Màu thẻ<input type="color" value={card.color} onChange={(e) => setCard({ ...card, color: e.target.value })} /></label>
-              <button className={main} onClick={demo}>Lưu thiết kế</button>
+              <div className="flex flex-wrap gap-2">{([["Cam đất", "#D9622B", "#FBE9DC"], ["Rêu", "#1F5C4A", "#DCEBE3"], ["Than", "#2A2320", "#EFE7DF"], ["Mận", "#8C2F55", "#F6DFE8"], ["Kem", "#EFE9D8", "#EA9086"]] as const).map(([n, color, strip]) => <button key={n} aria-pressed={card.color === color} onClick={() => setCard({ ...card, color, strip })} className={pill + " flex items-center gap-2 aria-pressed:border-[#D9622B] aria-pressed:ring-2 aria-pressed:ring-[#D9622B]"}><span className="size-4 rounded-full" style={{ background: color }} />{n}</button>)}</div>
+              <div className="flex gap-6 font-semibold">{([["Màu thẻ", "color", card.color], ["Màu dải tem", "strip", card.strip ?? "#FBE9DC"]] as const).map(([l, k, v]) => <label key={k} className="flex items-center gap-2">{l}<input type="color" value={v} onChange={(e) => setCard({ ...card, [k]: e.target.value })} /></label>)}</div>
+              <div className="flex items-center gap-2 font-semibold">Biểu tượng tem{(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((k) => { const Icon = ICONS[k]; return <button key={k} aria-label={k} aria-pressed={(card.icon ?? "paw") === k} onClick={() => setCard({ ...card, icon: k })} className={pill + " aria-pressed:border-[#D9622B] aria-pressed:text-[#D9622B]"}><Icon className="size-4" /></button>; })}</div>
+              <p className="text-sm opacity-60">Thay đổi được tự lưu trên trình duyệt này.</p>
+              <button className={main} onClick={() => go("signup-qr")}>Tiếp: lấy mã QR đăng ký</button>
             </div>
             <div className="flex flex-col items-center gap-2"><p className="text-sm">Xem trước trên {wallet}</p><StampCard card={card} /></div>
           </div>
