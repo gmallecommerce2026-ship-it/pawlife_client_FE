@@ -35,14 +35,15 @@ export default function Page() {
   const near = list.filter((c) => c.stamps < card.total && card.total - c.stamps <= 2).length;
   const marketing = ["Thông báo đẩy", "SMS marketing", "Email marketing"].includes(tab);
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-3 pb-10 pt-4 md:flex-row">
+    <div className="flex min-h-screen flex-col md:flex-row">
       <Toaster />
-      <aside className="flex shrink-0 gap-1 overflow-x-auto rounded-3xl bg-gradient-to-b from-[#16324F] to-[#24507A] p-3 shadow-xl text-white md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:w-56 md:flex-col md:self-start md:overflow-y-auto">
+      <aside className="flex shrink-0 gap-1 overflow-x-auto bg-[#16324F] p-3 text-white md:sticky md:top-0 md:h-screen md:w-60 md:flex-col md:overflow-y-auto">
+        <a href="/the-tich-diem" className="num shrink-0 px-4 py-2 text-2xl font-extrabold md:mb-3">PawPass</a>
         {MENU.map(([t, Icon]) => <button key={t} onClick={() => go(t)} aria-current={t === tab} className="flex items-center gap-3 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold hover:bg-white/15 aria-[current=true]:bg-white aria-[current=true]:text-[#16324F] aria-[current=true]:shadow-lg"><Icon className="size-4" />{t}</button>)}
       </aside>
-      <main className="min-w-0 flex-1 space-y-4">
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <div><h1 className="text-4xl font-extrabold">{tab.startsWith("signup") ? "Khách đăng ký" : tab}</h1><p className="text-sm opacity-70">{card.shop}</p></div>
+      <main className="min-w-0 flex-1 space-y-4 px-4 pb-10 lg:px-8">
+        <header className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#16324F]/10 bg-[#F3F6F2] px-4 py-3 lg:-mx-8 lg:px-8">
+          <div><h1 className="text-2xl font-extrabold">{tab.startsWith("signup") ? "Khách đăng ký" : tab}</h1><p className="text-sm opacity-70">{card.shop}</p></div>
           <div className="flex gap-2"><button className={pill} onClick={() => go("Tổng quan")}>Hoạt động</button><button className={pill} onClick={() => go("signup-qr")}>Khách đăng ký</button><button className={main + " flex items-center gap-2"} onClick={() => go("Khách hàng")}><QrCode className="size-4" />Quét mã</button></div>
         </header>
 
@@ -60,7 +61,7 @@ export default function Page() {
           </ol>
         )}
 
-        {tab === "Tổng quan" && <Overview list={list} setList={setList} total={card.total} go={go} />}
+        {tab === "Tổng quan" && <Overview list={list} setList={setList} card={card} go={go} />}
 
         {tab === "Khách hàng" && <Customers list={list} setList={setList} total={card.total} />}
 
