@@ -61,11 +61,12 @@ export default function Stage() {
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <style>{css}</style>
+      <div className="relative w-full">
+        <div aria-hidden className="pointer-events-none absolute bottom-9 left-1/2 h-20 w-[min(400px,90%)] -translate-x-1/2 rounded-[50%] border border-[#E4DED2] bg-gradient-to-b from-white to-[#EFEAE0] shadow-[0_30px_40px_-24px_rgba(22,50,79,.35)]" />
       <div data-anchor className="st relative flex h-[600px] w-full cursor-grab touch-pan-y select-none items-center justify-center active:cursor-grabbing" style={{ perspective: 1300 }}
         onPointerDown={(e) => { Object.assign(rot.current, { drag: true, px: e.clientX, py: e.clientY }); e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => { const r = rot.current; if (!r.drag) return; r.y += (e.clientX - r.px) * 0.6; r.x = Math.max(-25, Math.min(25, r.x - (e.clientY - r.py) * 0.3)); r.px = e.clientX; r.py = e.clientY; }}
         onPointerUp={up} onPointerCancel={up}>
-        <div aria-hidden className="pointer-events-none absolute bottom-9 left-1/2 h-20 w-[min(400px,90%)] -translate-x-1/2 rounded-[50%] border border-[#E4DED2] bg-gradient-to-b from-white to-[#EFEAE0] shadow-[0_30px_40px_-24px_rgba(22,50,79,.35)]" />
         <div ref={rotor} className="relative w-[min(300px,72vw)]">
           {[2, 4, 6, 8, 10, 12].map((z) => <span key={z} aria-hidden className="absolute inset-0 rounded-[18px]" style={{ background: "#B9B49A", transform: `translateZ(-${z}px)` }} />)}
           <div style={{ backfaceVisibility: "hidden", transform: "translateZ(0.5px)" }}><StampCard google={google} filled={n} /></div>
@@ -77,6 +78,7 @@ export default function Stage() {
           {hit > 0 && full && Array.from({ length: 24 }, (_, i) => <PawPrint key={`${hit}-${i}`} className="absolute left-1/2 top-1/2 size-6" style={{ color: ["#F2B705", "#FF6B72", "#5EE0A0", "#7FB2FF"][i % 4], animation: "burst 1.5s .7s ease-out both", "--x": `${Math.cos(i * 0.9) * (120 + (i % 5) * 35)}px`, "--y": `${Math.sin(i * 0.9) * (140 + (i % 4) * 45)}px`, "--z": `${(i % 6) * 60}px` } as React.CSSProperties} />)}
         </div>
         <div className="pointer-events-none absolute -right-1 bottom-0 scale-75" style={{ animation: "float 3s ease-in-out infinite" }}><GiftBox open={full} /></div>
+      </div>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <div className="flex items-center gap-3 rounded-full border border-[#ECE9E6] bg-white/80 py-1.5 pl-5 pr-1.5 text-sm shadow-sm backdrop-blur">
