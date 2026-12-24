@@ -9,10 +9,10 @@ export type Card = { shop: string; reward: string; total: number; color: string;
 export const REWARDS = { gift: Gift, coffee: Coffee, award: Award };
 export const ICONS = { paw: PawPrint, coffee: Coffee, bone: Bone };
 export const SEED = [
-  { name: "Minh Anh", phone: "0901 000 001", stamps: 9 },
-  { name: "Quốc Huy", phone: "0901 000 002", stamps: 3 },
-  { name: "Thu Trang", phone: "0901 000 003", stamps: 10 },
-  { name: "Gia Bảo", phone: "0901 000 004", stamps: 1 },
+  { name: "Minh Anh", phone: "0901 000 001", email: "khach1@example.com", agree: true, joined: Date.now() - 5 * 864e5, last: Date.now() - 2 * 864e5, stamps: 9 },
+  { name: "Quốc Huy", phone: "0901 000 002", email: "khach2@example.com", agree: true, joined: Date.now() - 78 * 864e5, last: Date.now() - 75 * 864e5, stamps: 3 },
+  { name: "Thu Trang", phone: "0901 000 003", email: "khach3@example.com", agree: true, joined: Date.now() - 13 * 864e5, last: Date.now() - 10 * 864e5, stamps: 10 },
+  { name: "Gia Bảo", phone: "0901 000 004", email: "khach4@example.com", agree: true, joined: Date.now() - 8 * 864e5, last: Date.now() - 5 * 864e5, stamps: 1 },
 ];
 export const DEMO: Card = { shop: "Mèo Mướp Coffee", reward: "1 ly nước miễn phí", total: 9, color: "#E8E6D4", strip: "#EA9086", label: "#B4544A" };
 export const btn = "rounded-full bg-[#F2B705] px-6 py-3 font-medium text-[#2A2320] hover:bg-[#ffb173] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2A2320] disabled:opacity-40";

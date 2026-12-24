@@ -13,7 +13,7 @@ export default function Overview({ list, setList, card, go }: { list: Customer[]
   const total = card.total;
   const stats = [["Khách", list.length], ["Tem đang có", active.reduce((a, c) => a + c.stamps, 0)], ["Sắp đủ tem", active.filter((c) => c.stamps < total && total - c.stamps <= 2).length], ["Chờ đổi quà", active.filter((c) => c.stamps >= total).length]] as const;
   const add = (c: Customer) => {
-    setList(list.map((x) => (x.phone === c.phone ? { ...x, stamps: x.stamps + 1, log: [`${new Date().toLocaleString("vi-VN")}: Thêm 1 tem`, ...(x.log ?? [])] } : x)));
+    setList(list.map((x) => (x.phone === c.phone ? { ...x, stamps: x.stamps + 1, last: Date.now(), log: [`${new Date().toLocaleString("vi-VN")}: Thêm 1 tem`, ...(x.log ?? [])] } : x)));
     toast.success(`Đã đóng 1 tem cho ${c.name}`);
   };
   return (

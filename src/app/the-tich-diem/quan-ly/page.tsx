@@ -6,11 +6,12 @@ import Signup from "./signup";
 import Customers, { type Customer } from "./customers";
 import Overview from "./overview";
 import Start from "./start";
+import Marketing from "./marketing";
 import Gifts from "./gifts";
 import Settings from "./settings";
 import { Card, DEMO, ICONS, REWARDS, SEED, StampCard, field, useStored } from "../shared";
 
-const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["SMS marketing", MessageSquare], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", Settings]] as const;
+const MENU = [["Bắt đầu", Rocket], ["Tổng quan", BarChart3], ["Khách hàng", Users], ["Thiết kế thẻ", CreditCard], ["Đặt trước", Truck], ["Định vị", MapPin], ["Thông báo đẩy", Bell], ["Email marketing", Mail], ["Thẻ quà tặng", Gift], ["Cài đặt", Settings]] as const;
 const ROWS: Record<string, string[]> = {
   "Đặt trước": ["Bật nhận đơn đặt trước", "Thực đơn", "Giờ nhận đơn"],
   "Định vị": ["Nhắc khách khi đến gần quán", "Địa chỉ quán", "Bán kính 100 m"],
@@ -23,9 +24,8 @@ const demo = () => toast("Bản demo: tính năng chưa kết nối");
 export default function Page() {
   const [tab, setTab] = useState<string>("Tổng quan");
   const [card, setCard] = useStored<Card>("pawpass-card-v3", DEMO);
-  const [list, setList] = useStored<Customer[]>("pawpass-customers", SEED);
+  const [list, setList] = useStored<Customer[]>("pawpass-customers-v2", SEED);
   const [wallet, setWallet] = useState("Apple Wallet");
-  const [msg, setMsg] = useState("");
   const go = (t: string) => { setTab(t); window.history.pushState(null, "", "?tab=" + encodeURIComponent(t)); };
   useEffect(() => {
     const read = () => setTab(new URLSearchParams(window.location.search).get("tab") || "Tổng quan");
@@ -33,8 +33,6 @@ export default function Page() {
     window.addEventListener("popstate", read);
     return () => window.removeEventListener("popstate", read);
   }, []);
-  const near = list.filter((c) => c.stamps < card.total && card.total - c.stamps <= 2).length;
-  const marketing = ["Thông báo đẩy", "SMS marketing", "Email marketing"].includes(tab);
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <Toaster />
@@ -77,10 +75,8 @@ export default function Page() {
           </div>
         </>)}
 
-        {marketing && (<>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[["Đồng ý nhận tin", list.length], ["Khách mới", 2], ["Sắp được quà", near], ["Lâu chưa quay lại", 0]].map(([l, v]) => <div key={l} className={box}><b className="text-3xl">{v}</b><p className="text-sm">{l}</p></div>)}</div>
-          <div className={box + " space-y-3"}><label className="block font-semibold">Nội dung<textarea rows={3} maxLength={160} className={field} value={msg} onChange={(e) => setMsg(e.target.value)} /></label><button className={main} disabled={!msg.trim()} onClick={() => { toast.success("Đã gửi (demo)"); setMsg(""); }}>Gửi</button></div>
-        </>)}
+        {tab === "Thông báo đẩy" && <Marketing key="push" mode="push" list={list} setList={setList} total={card.total} shop={card.shop} />}
+        {tab === "Email marketing" && <Marketing key="email" mode="email" list={list} setList={setList} total={card.total} shop={card.shop} />}
 
         {tab === "Thẻ quà tặng" && <Gifts shop={card.shop} />}
         {tab === "Cài đặt" && <Settings card={card} setCard={setCard} />}

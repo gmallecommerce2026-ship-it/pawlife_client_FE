@@ -9,7 +9,7 @@ type Member = { name: string; phone: string; stamps: number; email?: string; agr
 export default function Page() {
   const [saved] = useStored<Card>("pawpass-card-v3", DEMO);
   const [stored] = useStored<JoinPage>("pawpass-join", JOIN);
-  const [list, setList] = useStored<Member[]>("pawpass-customers", SEED);
+  const [list, setList] = useStored<Member[]>("pawpass-customers-v2", SEED);
   const [query, setQuery] = useState<{ cfg: Partial<JoinPage>; shop?: string }>({ cfg: {} });
   const [me, setMe] = useState<Member & { pet: string }>();
   const [google, setGoogle] = useState(false);
@@ -21,7 +21,7 @@ export default function Page() {
   const cfg = { ...stored, ...query.cfg }, card = { ...saved, shop: query.shop ?? saved.shop };
   const join = (d: JoinData) => {
     const old = list.find((c) => c.phone.replace(/ /g, "") === d.phone);
-    const m = old ?? { name: d.name, email: d.email, phone: d.phone, agree: d.agree, stamps: 1, log: [`${new Date().toLocaleString("vi-VN")}: Đăng ký, tặng 1 tem`] };
+    const m = old ?? { name: d.name, email: d.email, phone: d.phone, agree: d.agree, joined: Date.now(), last: Date.now(), stamps: 1, log: [`${new Date().toLocaleString("vi-VN")}: Đăng ký, tặng 1 tem`] };
     if (!old) setList([...list, m]);
     setMe({ ...m, pet: d.pet });
   };

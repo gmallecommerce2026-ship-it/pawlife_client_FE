@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { Search, Download, SlidersHorizontal, Minus, Plus } from "lucide-react";
 import { field } from "../shared";
 
-export type Customer = { name: string; phone: string; stamps: number; log?: string[]; used?: boolean };
+export type Customer = { name: string; phone: string; stamps: number; log?: string[]; used?: boolean; email?: string; agree?: boolean; optOut?: boolean; joined?: number; last?: number };
 const btn = "inline-flex items-center justify-center gap-2 rounded-xl border border-[#ECE9E6] bg-white px-4 py-2 text-sm font-medium disabled:opacity-40";
 const main = btn + " !border-transparent !bg-[#16324F] text-white";
 
@@ -27,7 +27,7 @@ export default function Customers({ list, setList, total, once }: { list: Custom
     const redeem = delta === -total && have === total, end = redeem && !!once;
     const text = end ? "Đổi quà, thẻ hết hiệu lực" : redeem ? "Đổi quà, làm thẻ mới" : `${delta > 0 ? "Thêm" : "Bớt"} ${Math.abs(delta)} tem`;
     const entry = `${new Date().toLocaleString("vi-VN")}: ${text}`;
-    setList(list.map((c) => (c.phone === phone ? { ...c, stamps: end ? total : have + delta, used: end || c.used, log: [entry, ...(c.log ?? [])] } : c)));
+    setList(list.map((c) => (c.phone === phone ? { ...c, stamps: end ? total : have + delta, used: end || c.used, last: Date.now(), log: [entry, ...(c.log ?? [])] } : c)));
     dialog.current?.close();
     toast.success(`${text} cho ${picked!.name}`);
   };
