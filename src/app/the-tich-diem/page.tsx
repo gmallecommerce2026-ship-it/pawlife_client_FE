@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Stage from "./stage";
 import Scene3D from "./scene3d";
+import Guide from "./guide";
 
 export default function Page() {
   return (
@@ -15,6 +16,7 @@ export default function Page() {
             <h1 className="text-balance text-4xl leading-[1.15] md:text-7xl md:leading-[1.1]">Boss nào cũng có thẻ <span className="bg-gradient-to-b from-[#D9A106] to-[#9A6B00] bg-clip-text text-transparent">tích điểm vàng</span></h1>
             <p className="mx-auto my-4 md:my-6 max-w-md text-base md:text-lg lg:mx-0 opacity-80">Mỗi lần ghé quán là một đồng xu dấu chân. Đủ xu thì mở hộp quà.</p>
             <Link href="/the-tich-diem/dang-ky" className="block sm:inline-block rounded-full bg-[#16324F] px-6 py-3.5 font-medium text-white shadow-sm">Nhận thẻ cho boss</Link>
+            <Guide />
           </div>
           <Stage />
         </div>

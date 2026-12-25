@@ -41,3 +41,6 @@ html:has(.wf) { filter: grayscale(1) contrast(1.05); background: #fff; }
 .wf .d3 span[class~="md:block"] { display: none !important; }
 .wf .d3 span[class~="md:hidden"] { display: grid !important; background: #fff !important; border: 1.5px solid #111; }
 .wf nav span[class~="bg-[#F2B705]"] { background: #111 !important; color: #fff !important; }
+
+/* đang mở hướng dẫn thì tắt đen trắng để khung đỏ trong ảnh nhìn rõ */
+html:has(.wf dialog[data-guide][open]) { filter: none; }
