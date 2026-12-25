@@ -60,8 +60,8 @@ export default function Stage() {
     <div className="flex w-full flex-col items-center gap-6">
       <style>{css}</style>
       <div className="relative w-full">
-        <div aria-hidden className="pointer-events-none absolute bottom-9 left-1/2 h-20 w-[min(400px,90%)] -translate-x-1/2 rounded-[50%] border border-[#E4DED2] bg-gradient-to-b from-white to-[#EFEAE0] shadow-[0_30px_40px_-24px_rgba(22,50,79,.35)]" />
-      <div data-anchor className="st relative flex h-[600px] w-full cursor-grab touch-pan-y select-none items-center justify-center active:cursor-grabbing" style={{ perspective: 1300 }}
+        <div aria-hidden className="pointer-events-none absolute bottom-1 sm:bottom-9 left-1/2 h-20 w-[min(400px,90%)] -translate-x-1/2 rounded-[50%] border border-[#E4DED2] bg-gradient-to-b from-white to-[#EFEAE0] shadow-[0_30px_40px_-24px_rgba(22,50,79,.35)]" />
+      <div data-anchor className="st relative flex h-[480px] sm:h-[600px] w-full cursor-grab touch-pan-y select-none items-center justify-center active:cursor-grabbing" style={{ perspective: 1300 }}
         onPointerDown={(e) => { Object.assign(rot.current, { drag: true, px: e.clientX, py: e.clientY }); e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => { const r = rot.current; if (!r.drag) return; r.y += (e.clientX - r.px) * 0.6; r.x = Math.max(-25, Math.min(25, r.x - (e.clientY - r.py) * 0.3)); r.px = e.clientX; r.py = e.clientY; }}
         onPointerUp={up} onPointerCancel={up}>

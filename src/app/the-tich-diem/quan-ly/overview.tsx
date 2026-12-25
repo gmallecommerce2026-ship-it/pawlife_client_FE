@@ -19,21 +19,21 @@ export default function Overview({ list, setList, card, go }: { list: Customer[]
   return (
     <>
       <Tiles stats={stats} />
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="space-y-4">
       <Towers list={list} total={total} add={add} />
       <section className="rounded-2xl bg-white p-4 md:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-3xl font-semibold ">Tiến độ tích tem</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold">Tiến độ tích tem</h2>
           
         </div>
         {board.map((c) => {
           const left = Math.max(total - c.stamps, 0);
           return (
             <div key={c.phone} className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#ECE9E6] pt-3">
-              <b className="w-40 truncate">{c.name}</b>
+              <b className="w-full truncate sm:w-40">{c.name}</b>
               <div className="flex min-w-32 flex-1 gap-1" aria-label={`${Math.min(c.stamps, total)}/${total} tem`}>{Array.from({ length: total }, (_, i) => <span key={i} className={`h-2.5 flex-1 rounded-full ${i < c.stamps ? "bg-[#F2B705]" : "bg-black/5"}`} />)}</div>
-              <span className={`w-24 text-sm font-medium ${left === 0 ? "text-emerald-600" : left <= 2 ? "text-rose-600" : "opacity-60"}`}>{c.used ? "Đã đổi" : left === 0 ? "Đủ tem" : left <= 2 ? "Sắp đủ" : `Còn ${left}`}</span>
+              <span className={`flex-1 sm:flex-none sm:w-24 text-sm font-medium ${left === 0 ? "text-emerald-600" : left <= 2 ? "text-rose-600" : "opacity-60"}`}>{c.used ? "Đã đổi" : left === 0 ? "Đủ tem" : left <= 2 ? "Sắp đủ" : `Còn ${left}`}</span>
               <button disabled={c.used} onClick={() => (left ? add(c) : go("Khách hàng"))} className="disabled:opacity-30 w-28 rounded-lg border border-[#ECE9E6] py-2 text-sm font-medium hover:bg-[#F4F4F3]">{c.used ? "Hết hạn" : left ? "Thêm tem" : "Đổi quà"}</button>
             </div>
           );

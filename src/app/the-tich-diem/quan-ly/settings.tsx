@@ -31,8 +31,8 @@ export default function Settings({ card, setCard }: { card: Card; setCard: (c: C
   const remove = (i: number) => setS(tab === "Nhân viên" ? { ...s, staff: s.staff.filter((_, k) => k !== i) } : { ...s, scanners: s.scanners.filter((_, k) => k !== i) });
 
   return (
-    <div className="grid items-start gap-4 md:grid-cols-[13rem_minmax(0,36rem)]">
-      <nav className="rounded-2xl bg-white p-2">{TABS.map((t) => <button key={t} onClick={() => setTab(t)} aria-current={t === tab} className="block w-full rounded-xl px-4 py-2.5 text-left text-sm aria-[current=true]:bg-[#F4F4F3] aria-[current=true]:font-medium">{t}</button>)}</nav>
+    <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-[13rem_minmax(0,36rem)]">
+      <nav className="flex gap-1 overflow-x-auto rounded-2xl bg-white p-2 md:block">{TABS.map((t) => <button key={t} onClick={() => setTab(t)} aria-current={t === tab} className="block shrink-0 whitespace-nowrap md:w-full rounded-xl px-4 py-2.5 text-left text-sm aria-[current=true]:bg-[#F4F4F3] aria-[current=true]:font-medium">{t}</button>)}</nav>
       {/* key buộc form nạp lại giá trị khi đổi mục hoặc khi dữ liệu đã tải xong */}
       <form key={tab + JSON.stringify([s.values, card.shop, card.reward, card.total, card.once])} onSubmit={submit} className="space-y-4 rounded-2xl bg-white p-6">
         <h2 className="text-lg">{tab}</h2>

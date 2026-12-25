@@ -147,7 +147,7 @@ export default function Scene3D() {
         o.position.set(x, y + Math.sin(t * 0.9 + i) * 0.14, z);
         o.rotation.set(Math.sin(t * 0.5 + i) * 0.4 + 0.25, Math.sin(t * 0.4 + i * 2) * 0.8 - 0.3, Math.sin(t * 0.6 + i) * 0.25);
         o.scale.setScalar(s * small);
-        o.visible = w >= 1024 || fy > 0.5; // màn hẹp: không để vật đè lên chữ
+        o.visible = w >= 1024; // màn hẹp: không để vật đè lên chữ
       });
       const [ax, ay] = toWorld(anchor.x, anchor.y, -3.4);
       orbit.position.set(ax, ay, -3.4);

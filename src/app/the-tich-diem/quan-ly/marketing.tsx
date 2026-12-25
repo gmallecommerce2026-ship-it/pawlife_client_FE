@@ -58,7 +58,7 @@ export default function Marketing({ mode, list, setList, total, shop }: { mode: 
   if (!view) return (
     <div className="space-y-4">
       {!push && <p className="flex items-baseline gap-2 rounded-2xl bg-gradient-to-r from-[#F4A261] to-[#FAD7A0] px-6 py-4 text-sm text-[#3D2200]"><b className="text-2xl">{Math.max(2 - sentToday, 0)}</b>trên 2 chiến dịch còn lại hôm nay</p>}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
         {built.map(([name, hint, Icon, tint, who]) => (
           <button key={name} onClick={() => compose(name)} disabled={name === "Đang chờ"} className="rounded-2xl border border-[#ECE9E6] p-5 text-left transition-shadow hover:shadow-md disabled:hover:shadow-none" style={{ background: `linear-gradient(135deg, ${tint}, #fff 75%)` }}>
             <Icon className="size-5 opacity-70" /><span className="mt-3 block text-xs uppercase opacity-60">{name}</span><span className="block text-3xl">{who.length}</span><span className="text-xs opacity-60">{hint}</span>

@@ -49,15 +49,15 @@ export default function Customers({ list, setList, total, once }: { list: Custom
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-[#ECE9E6] bg-white shadow-sm">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b opacity-60"><tr><th className="p-4">Khách</th><th>Điện thoại</th><th>Tiến độ</th><th className="p-4 text-right">Thao tác</th></tr></thead>
-          <tbody>
+        <table className="w-full text-left text-sm max-sm:block">
+          <thead className="border-b opacity-60 max-sm:hidden"><tr><th className="p-4">Khách</th><th>Điện thoại</th><th>Tiến độ</th><th className="p-4 text-right">Thao tác</th></tr></thead>
+          <tbody className="max-sm:block">
             {rows.map((c) => (
-              <tr key={c.phone} className="border-b last:border-0 hover:bg-[#16324F]/5">
-                <td className="p-4 font-medium">{c.name}</td>
-                <td className="whitespace-nowrap pr-3">{c.phone}</td>
+              <tr key={c.phone} className="border-b last:border-0 hover:bg-[#16324F]/5 max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-3 max-sm:p-4">
+                <td className="p-4 font-medium max-sm:p-0 max-sm:text-base">{c.name}</td>
+                <td className="whitespace-nowrap pr-3 max-sm:pr-0 max-sm:text-right max-sm:opacity-60">{c.phone}</td>
                 <td><div className="flex items-center gap-2"><div className="h-2 w-24 rounded-full bg-black/10"><div className="h-2 rounded-full bg-[#16324F]" style={{ width: `${Math.min(c.stamps / total, 1) * 100}%` }} /></div><span className="whitespace-nowrap">{c.used ? "Hết hiệu lực" : c.stamps >= total ? "Đủ tem" : `${c.stamps}/${total}`}</span></div></td>
-                <td className="p-4 text-right"><button className={btn} onClick={() => open(c)}><SlidersHorizontal className="size-4" />Điều chỉnh</button></td>
+                <td className="p-4 text-right max-sm:p-0"><button className={btn} onClick={() => open(c)}><SlidersHorizontal className="size-4" />Điều chỉnh</button></td>
               </tr>
             ))}
           </tbody>

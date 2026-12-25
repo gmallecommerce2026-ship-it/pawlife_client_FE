@@ -16,12 +16,12 @@ const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
 
 export function Tiles({ stats }: { stats: readonly (readonly [string, number])[] }) {
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
       <style>{css}</style>
       {stats.map(([label, value], i) => (
-        <div key={label} onPointerMove={tilt} onPointerLeave={(e) => { e.currentTarget.style.transform = ""; }} className="d3 relative flex items-center justify-between gap-2 rounded-2xl bg-white p-5 transition-transform">
-          <p style={{ transform: "translateZ(30px)" }}><b className="num block text-5xl font-semibold">{value}</b><span className="text-sm opacity-80">{label}</span></p>
-          <span aria-hidden style={{ transform: "translateZ(45px)" }}>{i === 3 ? <span className="block scale-[.6]"><GiftBox open={value > 0} /></span> : <Coin />}</span>
+        <div key={label} onPointerMove={tilt} onPointerLeave={(e) => { e.currentTarget.style.transform = ""; }} className="d3 relative flex items-center justify-between gap-2 rounded-2xl bg-white p-4 md:p-5 transition-transform">
+          <p style={{ transform: "translateZ(30px)" }}><b className="num block text-4xl md:text-5xl font-semibold">{value}</b><span className="text-sm opacity-80">{label}</span></p>
+          <span aria-hidden className="shrink-0 scale-75 md:scale-100" style={{ transform: "translateZ(45px)" }}>{i === 3 ? <><span className="hidden scale-[.6] md:block"><GiftBox open={value > 0} /></span><span className="grid size-14 place-items-center rounded-full bg-[#D7373F] text-3xl md:hidden">🎁</span></> : <Coin />}</span>
         </div>
       ))}
     </div>
