@@ -10,7 +10,7 @@ export default function Nav() {
       <nav className="bg-[#16324F] text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
           <Link href="/the-tich-diem" className="num text-3xl font-semibold">PawPass</Link>
-          <div className="flex items-center gap-4 text-sm font-semibold"><Link href="/the-tich-diem/quan-ly">Dành cho quán</Link><Link href="/the-tich-diem/dang-ky" className="rounded-full bg-white px-4 py-2 text-[#16324F]">Nhận thẻ</Link></div>
+          <div className="flex items-center gap-4 text-sm font-semibold"><Link href="/login" className="py-2">Đăng nhập</Link><Link href="/the-tich-diem/thiet-lap" className="rounded-full bg-white px-4 py-2 text-[#16324F]">Đăng ký</Link></div>
         </div>
       </nav>
   );
