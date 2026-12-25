@@ -1,4 +1,5 @@
 import Nav from "./nav";
+import "./wireframe.css";
 import { Plus_Jakarta_Sans } from "next/font/google";
 const body = Plus_Jakarta_Sans({ subsets: ["latin", "vietnamese"] });
 export const metadata = { title: "PawPass | Thẻ tích điểm trên điện thoại" };
@@ -10,7 +11,7 @@ const css = `.pp{color:#1D2433}.pp .rounded-2xl.bg-white{border:1px solid #ECE9E
 @media(prefers-reduced-motion:reduce){.slam,.slide{animation:none}}`;
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`pp ${body.className} min-h-screen overflow-x-clip bg-[#FCFCFB]`}>
+    <div className={`pp wf ${body.className} min-h-screen overflow-x-clip bg-[#FCFCFB]`}>
       <style>{css}</style>
       <Nav />
       {children}

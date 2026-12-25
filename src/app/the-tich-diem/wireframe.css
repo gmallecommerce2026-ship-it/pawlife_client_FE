@@ -1,0 +1,43 @@
+/* Giao diện wireframe đen trắng. Muốn về bản màu: bỏ class "wf" trong layout.tsx */
+html:has(.wf) { filter: grayscale(1) contrast(1.05); background: #fff; }
+.wf { color: #111; background: #fff !important; }
+.wf * { box-shadow: none !important; text-shadow: none !important; }
+
+/* nền phẳng, bỏ trang trí */
+.wf [class*="gradient"]:not(.bg-clip-text) { background-image: none !important; }
+.wf section > [aria-hidden] { display: none !important; }
+.wf section.isolate { background: #fff radial-gradient(#0000002b 1px, transparent 1px) 0 0 / 20px 20px !important; border-bottom: 1.5px solid #111 !important; }
+.wf .bg-clip-text { background: none !important; color: #111 !important; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+/* khung và điều khiển */
+.wf .rounded-2xl, .wf .rounded-3xl, .wf dialog { border: 1.5px solid #111 !important; border-radius: 10px !important; }
+.wf :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) { border: 1.5px solid #555 !important; border-radius: 6px !important; }
+.wf :is(button, a)[class*="rounded"] { border-radius: 6px !important; }
+.wf :is(button, a)[class*="border"] { border-color: #111 !important; }
+.wf :is(button, a):focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.wf :is(button, a)[class~="bg-[#16324F]"], .wf :is(button, a)[class~="bg-[#F2B705]"],
+.wf [aria-pressed="true"][class*="aria-pressed:bg"], .wf [aria-current="true"] { background: #111 !important; color: #fff !important; }
+
+/* thanh điều hướng, cột bên, khối giá, chân trang */
+.wf :is(nav, aside, section, footer):is([class~="bg-[#16324F]"], [class~="bg-[#0E2236]"]) { background: #fff !important; color: #111 !important; }
+.wf nav[class~="bg-[#16324F]"] { border-bottom: 1.5px solid #111; }
+.wf nav [class~="bg-white"][href] { background: #111 !important; color: #fff !important; }
+.wf aside[class~="bg-[#16324F]"] { border-right: 1.5px solid #111; }
+.wf section[class~="bg-[#16324F]"] { border-style: dashed !important; }
+.wf footer { border-top: 1.5px solid #111; }
+.wf :is(section, footer) [class~="text-[#F2B705]"] { color: #111 !important; }
+
+/* vùng xem trước vẽ kiểu khung phác thảo */
+.wf main [class*="bg-gradient-to-br"] { border: 1.5px dashed #111 !important; }
+.wf .st [class*="bg-gradient-to-br"] { background: #111 !important; color: #fff; }
+.wf li > span:first-child[style] { background: #111 !important; }
+
+/* trang đăng ký: màu thương hiệu của quán đặt bằng style nội tuyến */
+.wf main.min-h-screen[style] { background: #fff radial-gradient(#0000002b 1px, transparent 1px) 0 0 / 20px 20px !important; }
+.wf button[style*="background"][class*="w-full"] { background: #111 !important; color: #fff !important; }
+.wf span[style*="background"][class*="size-16"] { background: #111 !important; }
+
+/* ô "Chờ đổi quà": thay hộp 3D bằng biểu tượng phẳng */
+.wf .d3 span[class~="md:block"] { display: none !important; }
+.wf .d3 span[class~="md:hidden"] { display: grid !important; background: #fff !important; border: 1.5px solid #111; }
+.wf nav span[class~="bg-[#F2B705]"] { background: #111 !important; color: #fff !important; }
